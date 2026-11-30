@@ -56,6 +56,8 @@ PeriphClass *ActivePeriphSensor;
 PeriphClass *ActivePeriphSwitch;
 PeriphClass *ActivePeriphShown;
 
+
+
 // Flags für asynchrone MessageBox-Aufrufe aus dem WiFi-Callback
 volatile bool msgBoxPending = false;
 char msgBoxTitle[32] = {};
@@ -379,9 +381,9 @@ void setup()
     Scr_Navi_Init();
     loadScreen(SCREEN_ID_SCR_START);
 
-    if (strcmp(buf, "Menu") == 0)       loadScreen(SCREEN_ID_SCR_START);
-    else if (strcmp(buf, "JSON") == 0)  loadScreen(SCREEN_ID_SCR_JSON);
-    else if (strcmp(buf, "Nicey") == 0)
+    if (strncmp(buf, "Menu", 4) == 0)       loadScreen(SCREEN_ID_SCR_START);
+    else if (strncmp(buf, "JSON", 4) == 0)  loadScreen(SCREEN_ID_SCR_JSON);
+    else if (strncmp(buf, "Nicey", 5) == 0)
     {
         //loadScreen(SCREEN_ID_SCR_MULTI_GAUGE);
         //_ui_screen_change(&ui_ScrMultiGauge, MY_ANIM, MY_ANIM_TIME, 0, &ui_ScrMultiGauge_screen_init);
@@ -390,7 +392,7 @@ void setup()
     {
         char ScreenName[50];
         memcpy(ScreenName, buf+7, strlen(buf)-7);
-        ScreenName[strlen(buf)-7] = 0;
+        ScreenName[strlen(buf)-7] = '\0';
         
         for (int i=0; i<MULTI_SCREENS; i++) 
         {
@@ -405,37 +407,51 @@ void setup()
     }
     else if (strncmp(buf, "<", 1) == 0)
     {
-        
-        char *Start = strchr(buf,'<'); 
-        char *End = strchr(buf,'>'); 
-        char PeerName[20];
-        char PeriphName[20];
-
-        memcpy(PeerName, Start+1, End-Start-1);
-        memcpy(PeriphName, End+2, strlen(buf)-strlen(End)-1);
-        
-        DEBUG3("PeerName=%s\n\r", PeerName);
-        DEBUG3("PeriphName=%s\n\r", PeriphName);
-
-        for (int i=0; i<PeriphList.size(); i++) 
+        char *Start = strchr(buf, '<');
+        char *End   = strchr(buf, '>');
+        if (Start && End && End > Start)
         {
-            PeriphClass *Periph = PeriphList.get(i);
-            if (Periph)
-                if (strcmp(PeriphName, Periph->GetName()) == 0)
-                    if (strcmp(PeerName, FindPeerById(Periph->GetPeerId())->GetName()) == 0)
+            char PeerName[20];
+            char PeriphName[20];
+
+            size_t peerLen = (size_t)(End - (Start + 1));
+            if (peerLen >= sizeof(PeerName)) peerLen = sizeof(PeerName) - 1;
+            memcpy(PeerName, Start + 1, peerLen);
+            PeerName[peerLen] = '\0';
+
+            const char *periphSrc = (End[1] == ' ') ? (End + 2) : (End + 1);
+            strncpy(PeriphName, periphSrc, sizeof(PeriphName) - 1);
+            PeriphName[sizeof(PeriphName) - 1] = '\0';
+
+            DEBUG3("PeerName=%s\n\r", PeerName);
+            DEBUG3("PeriphName=%s\n\r", PeriphName);
+
+            for (int i=0; i<PeriphList.size(); i++) 
+            {
+                PeriphClass *Periph = PeriphList.get(i);
+                if (!Periph) continue;
+
+                PeerClass *Peer = FindPeerById(Periph->GetPeerId());
+                if (!Peer) continue;
+
+                if (strcmp(PeriphName, Periph->GetName()) == 0 &&
+                    strcmp(PeerName, Peer->GetName()) == 0)
+                {
+                    ActivePeer = Peer;
+
+                    if (Periph->GetPrimary() == PRIM_SWITCH)
                     {
-                        ActivePeer   = PeerOf(Periph);
-                        
-                        if (Periph->GetPrimary() == PRIM_SWITCH)
-                        {   ActivePeriphSwitch = Periph;
-                            loadScreen(SCREEN_ID_SCR_SWITCH);
-                        }
-                        else
-                        {
-                            ActivePeriphSensor = Periph;
-                            loadScreen(SCREEN_ID_SCR_METER);
-                        };
+                        ActivePeriphSwitch = Periph;
+                        loadScreen(SCREEN_ID_SCR_SWITCH);
                     }
+                    else
+                    {
+                        ActivePeriphSensor = Periph;
+                        loadScreen(SCREEN_ID_SCR_METER);
+                    }
+                    break;
+                }
+            }
         }
     }
 }
@@ -603,6 +619,20 @@ void loop()
             } else {
                 Btn_Multi_Next_clicked(NULL);
             }
+        }
+        else if (active_screen == objects.scr_settings) 
+        {
+            if (GestureUpRecognized)
+            {
+                lv_scr_load_anim(objects.scr_start, MY_ANIM, MY_ANIM_TIME, 0, false);
+            } 
+        }
+        else if (active_screen == objects.scr_preferences) 
+        {
+            if (GestureUpRecognized)
+            {
+                lv_scr_load_anim(objects.scr_start, MY_ANIM, MY_ANIM_TIME, 0, false);
+            } 
         }
         // ERST HIER, nachdem alle Event-Wege durchlaufen wurden, wird genullt!
         Knob.Clicked = 0; 

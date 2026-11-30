@@ -4,7 +4,6 @@
 #include "colors.h"
 #include "ui.h"
 #include "picoUI/custom_functions.h"
-
 // Animation timeline helpers
 void pp_anim_stop_timelines_for_deleted_tree(lv_obj_t * root) {
     (void)root;
@@ -58,6 +57,12 @@ void btn_volt_save_clicked_cb(lv_event_t * e) {
 // Event callback for switch_pref_backgound on clicked
 void switch_pref_backgound_clicked_cb(lv_event_t * e) {
     Scr_Pref_event(e);
+}
+
+
+// Event callback for btn_set_startscreen on clicked
+void btn_set_startscreen_clicked_cb(lv_event_t * e) {
+    Btn_Settings_Preferences_clicked(e);
 }
 
 

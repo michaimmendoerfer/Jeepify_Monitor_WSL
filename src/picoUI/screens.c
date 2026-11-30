@@ -1241,6 +1241,8 @@ void create_screen_scr_settings() {
     lv_obj_add_event_cb(objects.btn_set_restart, btn_set_restart_clicked_cb, LV_EVENT_CLICKED, NULL);
     lv_obj_add_flag(objects.btn_set_websvr, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_add_event_cb(objects.btn_set_websvr, btn_set_websvr_clicked_cb, LV_EVENT_CLICKED, NULL);
+    lv_obj_add_flag(objects.btn_set_startscreen, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_event_cb(objects.btn_set_startscreen, btn_set_startscreen_clicked_cb, LV_EVENT_CLICKED, NULL);
     lv_obj_add_flag(objects.btn_set_peers, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_add_event_cb(objects.btn_set_peers, btn_set_peers_clicked_cb, LV_EVENT_CLICKED, NULL);
     lv_obj_add_flag(objects.btn_set_reset, LV_OBJ_FLAG_CLICKABLE);

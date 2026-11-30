@@ -31,7 +31,7 @@ void Scr_Navi_Init()
 	lv_obj_t * Scr_Navi = lv_layer_top();
 
 	Lbl_Navi_Volt = lv_label_create(Scr_Navi);
-	lv_obj_set_pos(Lbl_Navi_Volt, LV_PCT(45), LV_PCT(88));
+	lv_obj_set_pos(Lbl_Navi_Volt, LV_PCT(45), LV_PCT(85));
 	lv_obj_set_size(Lbl_Navi_Volt, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
 	lv_obj_set_style_text_opa(Lbl_Navi_Volt, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
 	lv_obj_set_style_text_font(Lbl_Navi_Volt, &font_ubuntu_22, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -127,7 +127,7 @@ void Scr_Navi_event(lv_event_t *e)
 			DEBUG3("Navi - Gesture - not recognized ! Gesture was %d...\n\r", lv_indev_get_gesture_dir(lv_indev_get_act()));
 		}
 	}
-	else if(event_code == LV_EVENT_CLICKED) 
+	else if(event_code == LV_EVENT_LONG_PRESSED) 
 	{
         lv_point_t p;
 		lv_indev_get_point(lv_indev_get_act(), &p);
@@ -136,7 +136,19 @@ void Scr_Navi_event(lv_event_t *e)
         target = lv_indev_search_obj(lv_scr_act(), &p); 
         if (target != NULL)
 		{
-            DEBUG3("Navi - event weitergegeben\n\r");
+            DEBUG3("Navi - longpressed-event weitergegeben\n\r");
+			lv_event_send(target, LV_EVENT_CLICKED, NULL); 
+        }
+    }else if(event_code == LV_EVENT_CLICKED) 
+	{
+        lv_point_t p;
+		lv_indev_get_point(lv_indev_get_act(), &p);
+        
+        // Passendes Widget auf dem aktiven Screen unter dem Finger suchen
+        target = lv_indev_search_obj(lv_scr_act(), &p); 
+        if (target != NULL)
+		{
+            DEBUG3("Navi - clicked-event weitergegeben\n\r");
 			lv_event_send(target, LV_EVENT_CLICKED, NULL); 
         }
     }
@@ -210,31 +222,81 @@ void Scr_Navi_Timer_update(lv_timer_t * timer)
 }
 #pragma endregion Scr_Navi
 #pragma region Scr_Prev
+void my_roller_set_selected_str(lv_obj_t * roller, const char * str, lv_anim_enable_t anim) {
+    if (!roller || !str) return;
+    const char * opts = lv_roller_get_options(roller);
+    if (!opts) return;
+
+    uint16_t idx = 0;
+    size_t target_len = strlen(str);
+    const char * current = opts;
+
+    while (*current != '\0') {
+        const char * next_newline = strchr(current, '\n');
+        size_t option_len = next_newline ? (size_t)(next_newline - current) : strlen(current);
+
+        if (option_len == target_len && strncmp(current, str, option_len) == 0) {
+            lv_roller_set_selected(roller, idx, anim);
+            return;
+        }
+
+        if (!next_newline) break;
+        current = next_newline + 1;
+        idx++;
+    }
+}
+static void Scr_Pref_SaveStartScreen()
+{
+	if (!objects.roller_pref_startscreen) return;
+
+	char buf[64];
+	lv_roller_get_selected_str(objects.roller_pref_startscreen, buf, sizeof(buf));
+	if (buf[0] == '\0') return;
+
+	preferences.begin("JeepifyInit", false);
+		if (preferences.getString("StartScreen", "") != buf)
+		{
+			preferences.putString("StartScreen", buf);
+			DEBUG3("StartScreen set to %s\n\r", buf);
+		}
+	preferences.end();
+}
+static void Scr_Pref_StartScreen_changed(lv_event_t * e)
+{
+	Scr_Pref_SaveStartScreen();
+}
 void Scr_Pref_loaded(lv_event_t * e)
 {
-	String Options = "";
-	PeerClass *P;
-
-	Options = "Menu\nJSON\nNicey\n";
+	String Options = "Menu\nJSON\nNicey";
 	for (int i=0; i<MULTI_SCREENS; i++) 
 	{
-		Options += "Multi: ";
+		Options += "\nMulti: ";
 		Options += Screen[i].GetName();
-		Options += "\n";
 	}
 	for (int i=0; i<PeriphList.size(); i++) 
 	{
 		PeriphClass *Periph = PeriphList.get(i);
-		Options += "<";
-		Options +=FindPeerById(Periph->GetPeerId())->GetName();
+		if (!Periph) continue;
+		PeerClass *Peer = FindPeerById(Periph->GetPeerId());
+		if (!Peer) continue;
+
+		Options += "\n<";
+		Options += Peer->GetName();
 		Options += "> ";
 		Options += Periph->GetName();
-		Options += "\n";
 	}
 	
-	MaxRollerItems = MULTI_SCREENS + PeriphList.size() + 3;
-	
 	lv_roller_set_options(objects.roller_pref_startscreen, Options.c_str(), LV_ROLLER_MODE_NORMAL);
+	MaxRollerItems = lv_roller_get_option_cnt(objects.roller_pref_startscreen);
+	lv_obj_update_layout(objects.roller_pref_startscreen);
+
+    preferences.begin("JeepifyInit", true);
+        String startScreen = preferences.getString("StartScreen", "Menu");
+    preferences.end();
+	my_roller_set_selected_str(objects.roller_pref_startscreen, startScreen.c_str(), LV_ANIM_OFF);
+
+	lv_obj_remove_event_cb(objects.roller_pref_startscreen, Scr_Pref_StartScreen_changed);
+	lv_obj_add_event_cb(objects.roller_pref_startscreen, Scr_Pref_StartScreen_changed, LV_EVENT_VALUE_CHANGED, NULL);
 }
 void Scr_Pref_unloaded(lv_event_t * e)
 {
@@ -257,7 +319,12 @@ void Scr_PeriphChoice_loaded(lv_event_t * e)
 {
     static uint32_t user_data = 10;
 	
+	DEBUG3("Periphchoice loaded begin\n\r");
 	if (!ActivePeriph) ActivePeriph = FindNextPeriph(NULL, NULL, SENS_TYPE_ALL, CIRCULAR);
+	
+	if (!ActivePeriph) return;
+
+	DEBUG3("PeriphChoice loaded - ActivePeriph = %s\n\r", ActivePeriph->GetName());
 	ActivePeriph->SetPrimHelper(ActivePeriph->GetPrimary());
 
 	Scr_PeriphChoice_FillScreen(e);
@@ -291,7 +358,8 @@ void Scr_PeriphChoice_FillScreen(lv_event_t * e)
 	if (!ActivePeriph) return;
 	
 	P = PeerOf(ActivePeriph);
-
+	DEBUG3("PeriphChoice fillscreen - ActivePeriph = %s\n\r", ActivePeriph->GetName());
+	
 	switch (ActivePeriph->GetPrimHelper()) 
 	{
 		case PRIM_SWITCH: lv_label_set_text_fmt(objects.lbl_periphchoice_periphname, "%s: (SW)", ActivePeriph->GetName()); break;
@@ -301,17 +369,32 @@ void Scr_PeriphChoice_FillScreen(lv_event_t * e)
 		default:          lv_label_set_text_fmt(objects.lbl_periphchoice_periphname, "%s: (?)",  ActivePeriph->GetName()); break;
 	}
 	
-	lv_label_set_text(objects.lbl_periphchoice_scrname, P->GetName());
+	if (P)
+	{
+		lv_label_set_text(objects.lbl_periphchoice_scrname, P->GetName());
 
-	if (millis()- P->GetTSLastSeen() > OFFLINE_INTERVAL) 
+		if (millis()- P->GetTSLastSeen() > OFFLINE_INTERVAL) 
+			lv_label_set_text(objects.lbl_periphchoice_online, "Offline");
+		else 
+			lv_label_set_text(objects.lbl_periphchoice_online, "Online");
+	}
+	else
+	{
+		lv_label_set_text(objects.lbl_periphchoice_scrname, "Unknown");
 		lv_label_set_text(objects.lbl_periphchoice_online, "Offline");
-	else 
-		lv_label_set_text(objects.lbl_periphchoice_online, "Online");
+	}
 
 	lv_label_set_text(objects.lbl_periphchoice_type, TypeInText(ActivePeriph->GetType())); 
 
-	if (ActivePeriph->GetPrimHelper() == PRIM_SWITCH) lv_img_set_src(objects.img_periphchoice, &kipp_1_on_70); 
-	else lv_img_set_src(objects.img_periphchoice, &menubtn1_png);
+	lv_obj_t *img = lv_obj_get_child(objects.img_periphchoice, 0);
+	if (img)
+	{
+		if (ActivePeriph->GetPrimHelper() == PRIM_SWITCH) lv_img_set_src(img, &kipp_1_on_120); 
+		else lv_img_set_src(img, &menubtn1_png);
+	}
+
+	DEBUG3("PeriphChoice fillscreen ende\n\r");
+	
 }
 void Btn_PeriphChoice_Next_clicked(lv_event_t * e)
 {
@@ -415,6 +498,7 @@ void Btn_PeriphChoice_clicked(lv_event_t * e)
 }
 void Scr_PeriphChoice_Timer_update(lv_timer_t * timer)
 {
+	DEBUG3("PeriphChoice Timer update (%u)\n\r", millis());
 	
 }
 #pragma endregion Scr_PeriphChoice
@@ -946,6 +1030,10 @@ void Btn_Settings_Peers_clicked(lv_event_t * e)
 {
 	 lv_scr_load_anim(objects.scr_peer, MY_ANIM, MY_ANIM_TIME, 0, false);
 }	
+void Btn_Settings_Preferences_clicked(lv_event_t * e)
+{
+	 lv_scr_load_anim(objects.scr_preferences, MY_ANIM, MY_ANIM_TIME, 0, false);
+}	
 void Btn_Settings_Pair_clicked(lv_event_t * e)
 {
 	TogglePairMode();
@@ -978,19 +1066,25 @@ uint32_t TSLastClickMulti = -1;
 void Scr_Multi_Timer_update(lv_timer_t *timer)
 {
     for (int Pos=0; Pos<PERIPH_PER_SCREEN; Pos++) 
-		if (Screen[ActiveMultiScreen].GetPeriphId(Pos) >= 0) CompThingArray[Pos]->Update();
+		if (CompThingArray[Pos] && Screen[ActiveMultiScreen].GetPeriphId(Pos) >= 0) CompThingArray[Pos]->Update();
 }
 void Scr_Multi_ClearScreen(lv_event_t * e)
 {
+	if (Timer_Scr_Multi) lv_timer_pause(Timer_Scr_Multi);
+	
+	DEBUG3("Multi clearscreen begin\n\r");
 	for (int Pos = 0; Pos<PERIPH_PER_SCREEN; Pos++)
 	{
 		if (CompThingArray[Pos])
 		{
+			DEBUG3("lösche: Pos %d, PeriphName=%s\n\r", Pos, CompThingArray[Pos]->GetPeriph() ? CompThingArray[Pos]->GetPeriph()->GetName() : "NULL");
 			delete CompThingArray[Pos];
 			CompThingArray[Pos] = NULL;
 		}
 	}
 	lv_obj_invalidate(lv_scr_act());
+	DEBUG3("Ende Multi-clearscreen\n\r");
+	if (Timer_Scr_Multi) lv_timer_resume(Timer_Scr_Multi);
 }
 void Scr_Multi_FillScreen(lv_event_t * e)
 {
@@ -1047,7 +1141,7 @@ void Scr_Multi_FillScreen(lv_event_t * e)
 void Scr_Multi_loaded(lv_event_t * e)
 {
 	static uint32_t user_data = 10;
-	
+    DEBUG3("Multi-loaded beginnr");
 	Scr_Multi_FillScreen(e);
 	
 	if (Timer_Scr_Multi) 
@@ -1063,10 +1157,12 @@ void Scr_Multi_loaded(lv_event_t * e)
 }
 void Scr_Multi_unloaded(lv_event_t * e)
 {
-	Scr_Multi_ClearScreen(e);
-
 	if (Timer_Scr_Multi) lv_timer_del(Timer_Scr_Multi);
 	Timer_Scr_Multi = NULL;
+
+	Scr_Multi_ClearScreen(e);
+	
+	DEBUG3("Ende Multi unloaded\n\r");
 
 }
 void Btn_Multi_Next_clicked(lv_event_t * e)
@@ -1091,6 +1187,7 @@ void Btn_Multi_Change_Pos(int Pos)
 {	
 	if (PeriphList.size() > 0) 
 	{
+		Scr_Multi_ClearScreen(NULL);
 		MultiPosToChange = Pos;
 		ActiveScreen = &Screen[ActiveMultiScreen];
 		lv_scr_load_anim(objects.scr_periphchoice, MY_ANIM, MY_ANIM_TIME, 0, false);
@@ -1111,7 +1208,6 @@ void Scr_Multi_clicked(lv_event_t * e) //Handler für picoButtons und picoMeter
 
 	Periph = TargetCompThing->GetPeriph();
 	MultiPosToChange = TargetCompThing->GetPos();
-	DEBUG3("Scr_Multi_clicked: Periph=%s, Pos=%d\n\r", Periph->GetName(), MultiPosToChange);
 	
 	if (event_code == LV_EVENT_LONG_PRESSED)
 	{
@@ -1120,6 +1216,8 @@ void Scr_Multi_clicked(lv_event_t * e) //Handler für picoButtons und picoMeter
     }
 	else if (event_code == LV_EVENT_CLICKED) 
 	{
+		DEBUG3("Scr_Multi_clicked: Periph=%s, Pos=%d\n\r", Periph->GetName(), MultiPosToChange);
+	
 		if (Screen[ActiveMultiScreen].GetPrimToShow(MultiPosToChange) == PRIM_SWITCH)
 		{
 			Periph->SetChanged(true);

@@ -16,6 +16,7 @@ void scr_switch_screen_unloaded_cb(lv_event_t * e);
 void btn_peer_volt_clicked_cb(lv_event_t * e);
 void btn_volt_save_clicked_cb(lv_event_t * e);
 void switch_pref_backgound_clicked_cb(lv_event_t * e);
+void btn_set_startscreen_clicked_cb(lv_event_t * e);
 void btn_eichen_eichen_clicked_cb(lv_event_t * e);
 void btn_multi_1_clicked_cb(lv_event_t * e);
 void scr_eichen_screen_loaded_cb(lv_event_t * e);

@@ -65,6 +65,7 @@ void Scr_Settings_Timer_update(lv_timer_t *timer);
 void Btn_Settings_Restart_clicked(lv_event_t * e);
 void Btn_Settings_Reset_clicked(lv_event_t * e);
 void Btn_Settings_Peers_clicked(lv_event_t * e);
+void Btn_Settings_Preferences_clicked(lv_event_t * e);
 void Btn_Settings_Pair_clicked(lv_event_t * e);
 void Btn_Settings_WebSvr_clicked(lv_event_t * e);
 void Btn_Settings_Save_clicked(lv_event_t * e);

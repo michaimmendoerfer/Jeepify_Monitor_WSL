@@ -4,6 +4,7 @@
 #include "colors.h"
 #include "ui.h"
 #include "picoUI/custom_functions.h"
+
 // Animation timeline helpers
 void pp_anim_stop_timelines_for_deleted_tree(lv_obj_t * root) {
     (void)root;
@@ -11,6 +12,12 @@ void pp_anim_stop_timelines_for_deleted_tree(lv_obj_t * root) {
 
 
 // Event callback implementations
+
+// Event callback for btn_pref_save on clicked
+void btn_pref_save_clicked_cb(lv_event_t * e) {
+    Btn_Pref_Save_clicked(e);
+}
+
 
 // Event callback for btn_peer_system on clicked
 void btn_peer_system_clicked_cb(lv_event_t * e) {
@@ -21,6 +28,12 @@ void btn_peer_system_clicked_cb(lv_event_t * e) {
 // Event callback for btn_multi_2 on clicked
 void btn_multi_2_clicked_cb(lv_event_t * e) {
     Btn_Multi2_clicked(e);
+}
+
+
+// Event callback for btn_pref_startscreen_next on clicked
+void btn_pref_startscreen_next_clicked_cb(lv_event_t * e) {
+    Btn_Pref_StartScreen_Next_clicked(e);
 }
 
 
@@ -138,12 +151,6 @@ void btn_peer_sleep_clicked_cb(lv_event_t * e) {
 }
 
 
-// Event callback for arc_volt on value-changed
-void arc_volt_value_changed_cb(lv_event_t * e) {
-    Arc_Volt_change(e);
-}
-
-
 // Event callback for btn_set_pair on clicked
 void btn_set_pair_clicked_cb(lv_event_t * e) {
     Btn_Settings_Pair_clicked(e);
@@ -153,6 +160,12 @@ void btn_set_pair_clicked_cb(lv_event_t * e) {
 // Event callback for btn_peer_pair on clicked
 void btn_peer_pair_clicked_cb(lv_event_t * e) {
     Btn_Peer_Pair_clicked(e);
+}
+
+
+// Event callback for btn_volt_increase on clicked
+void btn_volt_increase_clicked_cb(lv_event_t * e) {
+    Btn_Volt_Increase_clicked(e);
 }
 
 
@@ -177,6 +190,12 @@ void scr_start_screen_loaded_cb(lv_event_t * e) {
 // Event callback for scr_start on screen-unloaded
 void scr_start_screen_unloaded_cb(lv_event_t * e) {
     Scr_Start_unloaded(e);
+}
+
+
+// Event callback for btn_pref_startscreen_prev on clicked
+void btn_pref_startscreen_prev_clicked_cb(lv_event_t * e) {
+    Btn_Pref_StartScreen_Prev_clicked(e);
 }
 
 
@@ -261,6 +280,12 @@ void scr_preferences_screen_unloaded_cb(lv_event_t * e) {
 // Event callback for btn_peer_reset on clicked
 void btn_peer_reset_clicked_cb(lv_event_t * e) {
     Btn_Peer_Reset_clicked(e);
+}
+
+
+// Event callback for button_1 on clicked
+void button_1_clicked_cb(lv_event_t * e) {
+    Btn_Volt_Decrease_clicked(e);
 }
 
 

@@ -40,7 +40,8 @@ void Btn_Eichen_Eichen_clicked(lv_event_t * e);
 
 void Scr_Volt_loaded(lv_event_t * e);
 void Scr_Volt_unloaded(lv_event_t * e);
-void Arc_Volt_change(lv_event_t * e);
+void Btn_Volt_Increase_clicked(lv_event_t * e);
+void Btn_Volt_Decrease_clicked(lv_event_t * e);
 void Btn_Volt_Save_clicked(lv_event_t * e);
 
 void Scr_Multi_unloaded(lv_event_t * e);
@@ -107,6 +108,9 @@ void Btn_PeriphChoice_Up_clicked(lv_event_t * e);
 
 void Scr_Pref_loaded(lv_event_t * e);
 void Scr_Pref_unloaded(lv_event_t * e);
+void Btn_Pref_StartScreen_Next_clicked(lv_event_t * e);
+void Btn_Pref_StartScreen_Prev_clicked(lv_event_t * e);
+void Btn_Pref_Save_clicked(lv_event_t * e);
 void Scr_Pref_event(lv_event_t *e);
 
 extern char jsondataBuf[ESP_MAX_LEN+1];

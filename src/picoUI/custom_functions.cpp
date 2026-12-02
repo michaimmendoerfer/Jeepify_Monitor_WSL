@@ -12,9 +12,9 @@
 uint8_t MultiPosToChange;
 MultiMonitorClass *ActiveScreen;
 
-int ActiveRollerId;
-int MaxRollerItems;
-int Scr_Peers_Mode;
+String StartScreenOptions;
+int StartScreenAktuellerStart = 0;
+int StartScreenAktuellesEnde = 0;
 
 CompThing   *CompThingArray[4] = {NULL, NULL, NULL, NULL};
 
@@ -222,36 +222,9 @@ void Scr_Navi_Timer_update(lv_timer_t * timer)
 }
 #pragma endregion Scr_Navi
 #pragma region Scr_Prev
-void my_roller_set_selected_str(lv_obj_t * roller, const char * str, lv_anim_enable_t anim) {
-    if (!roller || !str) return;
-    const char * opts = lv_roller_get_options(roller);
-    if (!opts) return;
-
-    uint16_t idx = 0;
-    size_t target_len = strlen(str);
-    const char * current = opts;
-
-    while (*current != '\0') {
-        const char * next_newline = strchr(current, '\n');
-        size_t option_len = next_newline ? (size_t)(next_newline - current) : strlen(current);
-
-        if (option_len == target_len && strncmp(current, str, option_len) == 0) {
-            lv_roller_set_selected(roller, idx, anim);
-            return;
-        }
-
-        if (!next_newline) break;
-        current = next_newline + 1;
-        idx++;
-    }
-}
 static void Scr_Pref_SaveStartScreen()
 {
-	if (!objects.roller_pref_startscreen) return;
-
-	char buf[64];
-	lv_roller_get_selected_str(objects.roller_pref_startscreen, buf, sizeof(buf));
-	if (buf[0] == '\0') return;
+	char buf[50];
 
 	preferences.begin("JeepifyInit", false);
 		if (preferences.getString("StartScreen", "") != buf)
@@ -261,42 +234,31 @@ static void Scr_Pref_SaveStartScreen()
 		}
 	preferences.end();
 }
-static void Scr_Pref_StartScreen_changed(lv_event_t * e)
-{
-	Scr_Pref_SaveStartScreen();
-}
+
 void Scr_Pref_loaded(lv_event_t * e)
 {
-	String Options = "Menu\nJSON\nNicey";
+	StartScreenOptions = "Menu\nJSON\n";
 	for (int i=0; i<MULTI_SCREENS; i++) 
 	{
-		Options += "\nMulti: ";
-		Options += Screen[i].GetName();
+		StartScreenOptions += "Multi: ";
+		StartScreenOptions += Screen[i].GetName();
+		StartScreenOptions += "\n";
 	}
 	for (int i=0; i<PeriphList.size(); i++) 
 	{
 		PeriphClass *Periph = PeriphList.get(i);
-		if (!Periph) continue;
-		PeerClass *Peer = FindPeerById(Periph->GetPeerId());
-		if (!Peer) continue;
-
-		Options += "\n<";
-		Options += Peer->GetName();
-		Options += "> ";
-		Options += Periph->GetName();
+		StartScreenOptions += "<";
+		StartScreenOptions +=FindPeerById(Periph->GetPeerId())->GetName();
+		StartScreenOptions += "> ";
+		StartScreenOptions += Periph->GetName();
+		StartScreenOptions += "\n";
 	}
-	
-	lv_roller_set_options(objects.roller_pref_startscreen, Options.c_str(), LV_ROLLER_MODE_NORMAL);
-	MaxRollerItems = lv_roller_get_option_cnt(objects.roller_pref_startscreen);
-	lv_obj_update_layout(objects.roller_pref_startscreen);
 
     preferences.begin("JeepifyInit", true);
         String startScreen = preferences.getString("StartScreen", "Menu");
     preferences.end();
-	my_roller_set_selected_str(objects.roller_pref_startscreen, startScreen.c_str(), LV_ANIM_OFF);
 
-	lv_obj_remove_event_cb(objects.roller_pref_startscreen, Scr_Pref_StartScreen_changed);
-	lv_obj_add_event_cb(objects.roller_pref_startscreen, Scr_Pref_StartScreen_changed, LV_EVENT_VALUE_CHANGED, NULL);
+	lv_label_set_text(objects.lbl_pref_startscreen, startScreen.c_str());
 }
 void Scr_Pref_unloaded(lv_event_t * e)
 {
@@ -311,6 +273,54 @@ void Scr_Pref_event(lv_event_t *e)
 
 	Module.SetPreferences(Preferences);
 	Module.SetChanged(true);
+}
+void Btn_Pref_StartScreen_Prev_clicked(lv_event_t *e)
+{
+	if (StartScreenAktuellerStart > 0) 
+	{
+		// Das neue Ende ist genau das Semikolon vor unserem aktuellen Start
+		StartScreenAktuellesEnde = StartScreenAktuellerStart - 1;
+		
+		// Rückwärts nach dem vorherigen Semikolon suchen (vor dem neuen Ende)
+		int vorherigesSemikolon = StartScreenOptions.lastIndexOf('\n', StartScreenAktuellesEnde - 1);
+		
+		// Wenn keines gefunden wird (-1), sind wir wieder beim allerersten Wert (Index 0).
+		// Ansonsten liegt der Start direkt hinter dem gefundenen Semikolon.
+		if (vorherigesSemikolon == -1) 
+		{
+			StartScreenAktuellerStart = 0;
+		} 
+		else 
+		{
+			StartScreenAktuellerStart = vorherigesSemikolon + 1;
+		}
+		String wert = StartScreenOptions.substring(StartScreenAktuellerStart, StartScreenAktuellesEnde);
+    	lv_label_set_text(objects.lbl_pref_startscreen, wert.c_str());
+  	} 
+}
+void Btn_Pref_StartScreen_Next_clicked(lv_event_t *e)
+{
+	if (StartScreenAktuellesEnde < StartScreenOptions.length()) 
+	{
+		// Der neue Start liegt direkt hinter dem aktuellen Semikolon
+		StartScreenAktuellerStart = StartScreenAktuellesEnde + 1;
+		
+		// Nächstes Semikolon ab dem neuen Start suchen
+		StartScreenAktuellesEnde = StartScreenOptions.indexOf('\n', StartScreenAktuellerStart);
+		
+		// Wenn kein Semikolon mehr kommt, sind wir beim letzten Wert
+		if (StartScreenAktuellesEnde == -1) 
+		{
+			StartScreenAktuellesEnde = StartScreenOptions.length();
+		}
+		
+		String wert = StartScreenOptions.substring(StartScreenAktuellerStart, StartScreenAktuellesEnde);
+		lv_label_set_text(objects.lbl_pref_startscreen, wert.c_str());
+	} 
+}	
+void Btn_Pref_Save_clicked(lv_event_t *e)
+{
+	Scr_Pref_SaveStartScreen();
 }
 #pragma endregion Scr_Prev
 #pragma region Scr_PeriphChoice
@@ -954,16 +964,30 @@ void Btn_Eichen_Eichen_clicked(lv_event_t * e)
 #pragma region Scr_Volt
 void Scr_Volt_loaded(lv_event_t * e)
 {
-    if (ActivePeer) lv_label_set_text(objects.lbl_volt_scrname, "12.00 V");
+    if (ActivePeer) lv_label_set_text(objects.lbl_volt_scrname, "12.00");
 }
-void Arc_Volt_change(lv_event_t * e)
+void Btn_Volt_Increase_clicked(lv_event_t * e)
 {
-    lv_label_set_text_fmt(objects.lbl_volt_volt_value, "%.2f V", lv_arc_get_value(objects.arc_volt));
+	if (ActivePeer) 
+	{
+		float volt = atoi(lv_label_get_text(objects.lbl_volt_volt_value));
+		volt += 0.1;
+		lv_label_set_text_fmt(objects.lbl_volt_volt_value, "%.2f", volt);
+	}
+}
+void Btn_Volt_Decrease_clicked(lv_event_t * e)
+{
+	if (ActivePeer) 
+	{
+		float volt = atoi(lv_label_get_text(objects.lbl_volt_volt_value));
+		volt -= 0.1;
+		lv_label_set_text_fmt(objects.lbl_volt_volt_value, "%.2f", volt);
+	}
 }
 void Btn_Volt_Save_clicked(lv_event_t * e)
 {
     if (ActivePeer) {
-        float volt = lv_arc_get_value(objects.arc_volt);
+        float volt = atoi(lv_label_get_text(objects.lbl_volt_volt_value));
         CalibVolt(volt);
     }
     lv_scr_load_anim(objects.scr_peer, MY_ANIM, MY_ANIM_TIME, 0, false);

@@ -8,8 +8,10 @@
 extern "C" {
 #endif
 
+void btn_pref_save_clicked_cb(lv_event_t * e);
 void btn_peer_system_clicked_cb(lv_event_t * e);
 void btn_multi_2_clicked_cb(lv_event_t * e);
+void btn_pref_startscreen_next_clicked_cb(lv_event_t * e);
 void btn_start_settings_clicked_cb(lv_event_t * e);
 void scr_switch_screen_loaded_cb(lv_event_t * e);
 void scr_switch_screen_unloaded_cb(lv_event_t * e);
@@ -29,13 +31,14 @@ void btn_start_switch_clicked_cb(lv_event_t * e);
 void btn_set_restart_clicked_cb(lv_event_t * e);
 void btn_peer_restart_clicked_cb(lv_event_t * e);
 void btn_peer_sleep_clicked_cb(lv_event_t * e);
-void arc_volt_value_changed_cb(lv_event_t * e);
 void btn_set_pair_clicked_cb(lv_event_t * e);
 void btn_peer_pair_clicked_cb(lv_event_t * e);
+void btn_volt_increase_clicked_cb(lv_event_t * e);
 void switch_pref_animation_clicked_cb(lv_event_t * e);
 void btn_multi_3_clicked_cb(lv_event_t * e);
 void scr_start_screen_loaded_cb(lv_event_t * e);
 void scr_start_screen_unloaded_cb(lv_event_t * e);
+void btn_pref_startscreen_prev_clicked_cb(lv_event_t * e);
 void btn_set_json_clicked_cb(lv_event_t * e);
 void img_periphchoice_clicked_cb(lv_event_t * e);
 void btn_peer_eichen_clicked_cb(lv_event_t * e);
@@ -50,6 +53,7 @@ void btn_start_single_clicked_cb(lv_event_t * e);
 void scr_preferences_screen_loaded_cb(lv_event_t * e);
 void scr_preferences_screen_unloaded_cb(lv_event_t * e);
 void btn_peer_reset_clicked_cb(lv_event_t * e);
+void button_1_clicked_cb(lv_event_t * e);
 void switch_pref_navi_clicked_cb(lv_event_t * e);
 void scr_settings_screen_loaded_cb(lv_event_t * e);
 void scr_settings_screen_unloaded_cb(lv_event_t * e);

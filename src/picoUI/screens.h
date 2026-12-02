@@ -56,14 +56,16 @@ typedef struct _objects_t {
     lv_obj_t *lbl_eichen_1;
     lv_obj_t *lbl_eichen_scrname;
     lv_obj_t *btn_eichen_eichen;
-    lv_obj_t *arc_volt;
     lv_obj_t *lbl_volt_scrname;
     lv_obj_t *lbl_volt_volt_value;
     lv_obj_t *btn_volt_save;
     lv_obj_t *lbl_volt_info1;
     lv_obj_t *lbl_volt_info2;
+    lv_obj_t *btn_volt_increase;
+    lv_obj_t *button_1;
     lv_obj_t *txt_json_1;
     lv_obj_t *scr_json_scrname;
+    lv_obj_t *btn_pref_save;
     lv_obj_t *lbl_pref_navi;
     lv_obj_t *switch_pref_navi;
     lv_obj_t *lbl_pref_background;
@@ -74,7 +76,9 @@ typedef struct _objects_t {
     lv_obj_t *lbl_pref_startscreen;
     lv_obj_t *switch_pref_animation;
     lv_obj_t *lbl_prev_scrname;
-    lv_obj_t *roller_pref_startscreen;
+    lv_obj_t *lbl_pref_startscreen_1;
+    lv_obj_t *btn_pref_startscreen_prev;
+    lv_obj_t *btn_pref_startscreen_next;
     lv_obj_t *img_meter_base;
     lv_obj_t *img_meter_top;
     lv_obj_t *lbl_meter_peername;
@@ -113,6 +117,11 @@ typedef struct _objects_t {
     lv_obj_t *btn_peer_reset_label;
     lv_obj_t *btn_eichen_eichen_label;
     lv_obj_t *btn_volt_save_label;
+    lv_obj_t *btn_volt_increase_label;
+    lv_obj_t *button_1_label;
+    lv_obj_t *btn_pref_save_label;
+    lv_obj_t *btn_pref_startscreen_prev_label;
+    lv_obj_t *btn_pref_startscreen_next_label;
 } objects_t;
 
 extern objects_t objects;

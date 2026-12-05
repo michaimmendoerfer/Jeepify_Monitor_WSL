@@ -8,11 +8,7 @@
 extern "C" {
 #endif
 
-void Scr_Top_loaded(lv_event_t *e);
-void Scr_Top_unloaded(lv_event_t *e);
-void Scr_Top_Timer_update(lv_timer_t * timer);
-void Scr_Top_event(lv_event_t *e);
-void Scr_Top_SendIcon(int color);
+void picoUI_Init();
 
 void Scr_Navi_Init();
 void Scr_Navi_event(lv_event_t *e);

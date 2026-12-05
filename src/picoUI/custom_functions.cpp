@@ -17,7 +17,13 @@ int StartScreenAktuellerStart = 0;
 int StartScreenAktuellesEnde = 0;
 
 CompThing   *CompThingArray[4] = {NULL, NULL, NULL, NULL};
-
+#pragma region Init
+void picoUI_Init()
+{
+	create_screens();
+	Scr_Navi_Init();
+}
+#pragma endregion Init
 #pragma region Scr_Navi
 lv_obj_t *Scr_Navi;
 lv_obj_t *Img_Navi_Wifi;
@@ -31,7 +37,7 @@ void Scr_Navi_Init()
 	lv_obj_t * Scr_Navi = lv_layer_top();
 
 	Lbl_Navi_Volt = lv_label_create(Scr_Navi);
-	lv_obj_set_pos(Lbl_Navi_Volt, LV_PCT(45), LV_PCT(85));
+	lv_obj_set_pos(Lbl_Navi_Volt, LV_PCT(60), LV_PCT(85));
 	lv_obj_set_size(Lbl_Navi_Volt, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
 	lv_obj_set_style_text_opa(Lbl_Navi_Volt, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
 	lv_obj_set_style_text_font(Lbl_Navi_Volt, &font_ubuntu_22, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -225,6 +231,8 @@ void Scr_Navi_Timer_update(lv_timer_t * timer)
 static void Scr_Pref_SaveStartScreen()
 {
 	char buf[50];
+	lv_obj_t* label = lv_obj_get_child(objects.btn_pref_startscreen, 0);
+	strcpy(buf, lv_label_get_text(label));
 
 	preferences.begin("JeepifyInit", false);
 		if (preferences.getString("StartScreen", "") != buf)
@@ -237,28 +245,27 @@ static void Scr_Pref_SaveStartScreen()
 
 void Scr_Pref_loaded(lv_event_t * e)
 {
-	StartScreenOptions = "Menu\nJSON\n";
+	StartScreenOptions = "Menu\nJSON";
 	for (int i=0; i<MULTI_SCREENS; i++) 
 	{
-		StartScreenOptions += "Multi: ";
+		StartScreenOptions += "\nMulti: ";
 		StartScreenOptions += Screen[i].GetName();
-		StartScreenOptions += "\n";
 	}
 	for (int i=0; i<PeriphList.size(); i++) 
 	{
 		PeriphClass *Periph = PeriphList.get(i);
-		StartScreenOptions += "<";
+		StartScreenOptions += "\n<";
 		StartScreenOptions +=FindPeerById(Periph->GetPeerId())->GetName();
 		StartScreenOptions += "> ";
 		StartScreenOptions += Periph->GetName();
-		StartScreenOptions += "\n";
 	}
 
     preferences.begin("JeepifyInit", true);
         String startScreen = preferences.getString("StartScreen", "Menu");
     preferences.end();
 
-	lv_label_set_text(objects.lbl_pref_startscreen, startScreen.c_str());
+	lv_obj_t* label = lv_obj_get_child(objects.btn_pref_startscreen, 0);
+	lv_label_set_text(label, startScreen.c_str());
 }
 void Scr_Pref_unloaded(lv_event_t * e)
 {
@@ -295,8 +302,9 @@ void Btn_Pref_StartScreen_Prev_clicked(lv_event_t *e)
 			StartScreenAktuellerStart = vorherigesSemikolon + 1;
 		}
 		String wert = StartScreenOptions.substring(StartScreenAktuellerStart, StartScreenAktuellesEnde);
-    	lv_label_set_text(objects.lbl_pref_startscreen, wert.c_str());
-  	} 
+    	lv_obj_t* label = lv_obj_get_child(objects.btn_pref_startscreen, 0);
+		lv_label_set_text(label, wert.c_str());
+	}
 }
 void Btn_Pref_StartScreen_Next_clicked(lv_event_t *e)
 {
@@ -315,7 +323,8 @@ void Btn_Pref_StartScreen_Next_clicked(lv_event_t *e)
 		}
 		
 		String wert = StartScreenOptions.substring(StartScreenAktuellerStart, StartScreenAktuellesEnde);
-		lv_label_set_text(objects.lbl_pref_startscreen, wert.c_str());
+		lv_obj_t* label = lv_obj_get_child(objects.btn_pref_startscreen, 0);
+		lv_label_set_text(label, wert.c_str());
 	} 
 }	
 void Btn_Pref_Save_clicked(lv_event_t *e)
@@ -988,7 +997,9 @@ void Btn_Volt_Save_clicked(lv_event_t * e)
 {
     if (ActivePeer) {
         float volt = atoi(lv_label_get_text(objects.lbl_volt_volt_value));
-        CalibVolt(volt);
+        if (Module.GetDebugMode()) ShowMessageBox("Calibrating voltage to", lv_label_get_text(objects.lbl_volt_volt_value), 1000, 200);
+		CalibVolt(volt);
+		
     }
     lv_scr_load_anim(objects.scr_peer, MY_ANIM, MY_ANIM_TIME, 0, false);
 }

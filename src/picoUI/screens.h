@@ -76,9 +76,9 @@ typedef struct _objects_t {
     lv_obj_t *lbl_pref_startscreen;
     lv_obj_t *switch_pref_animation;
     lv_obj_t *lbl_prev_scrname;
-    lv_obj_t *lbl_pref_startscreen_1;
     lv_obj_t *btn_pref_startscreen_prev;
     lv_obj_t *btn_pref_startscreen_next;
+    lv_obj_t *btn_pref_startscreen;
     lv_obj_t *img_meter_base;
     lv_obj_t *img_meter_top;
     lv_obj_t *lbl_meter_peername;
@@ -122,6 +122,7 @@ typedef struct _objects_t {
     lv_obj_t *btn_pref_save_label;
     lv_obj_t *btn_pref_startscreen_prev_label;
     lv_obj_t *btn_pref_startscreen_next_label;
+    lv_obj_t *btn_pref_startscreen_label;
 } objects_t;
 
 extern objects_t objects;

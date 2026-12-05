@@ -36,6 +36,7 @@ void btn_peer_pair_clicked_cb(lv_event_t * e);
 void btn_volt_increase_clicked_cb(lv_event_t * e);
 void switch_pref_animation_clicked_cb(lv_event_t * e);
 void btn_multi_3_clicked_cb(lv_event_t * e);
+void btn_pref_startscreen_clicked_cb(lv_event_t * e);
 void scr_start_screen_loaded_cb(lv_event_t * e);
 void scr_start_screen_unloaded_cb(lv_event_t * e);
 void btn_pref_startscreen_prev_clicked_cb(lv_event_t * e);

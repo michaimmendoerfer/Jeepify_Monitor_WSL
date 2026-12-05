@@ -181,6 +181,12 @@ void btn_multi_3_clicked_cb(lv_event_t * e) {
 }
 
 
+// Event callback for btn_pref_startscreen on clicked
+void btn_pref_startscreen_clicked_cb(lv_event_t * e) {
+    /* Export warning: invalid Call Function name */
+}
+
+
 // Event callback for scr_start on screen-loaded
 void scr_start_screen_loaded_cb(lv_event_t * e) {
     Scr_Start_loaded(e);

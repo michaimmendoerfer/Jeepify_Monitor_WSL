@@ -377,8 +377,7 @@ void setup()
         lv_timer_t * TimerPeriph = lv_timer_create(SendStatus, PING_INTERVAL,  &user_data);
     #endif
 
-    create_screens();
-    Scr_Navi_Init();
+    picoUI_Init();
     loadScreen(SCREEN_ID_SCR_START);
 
     if (strncmp(buf, "Menu", 4) == 0)       loadScreen(SCREEN_ID_SCR_START);
@@ -400,7 +399,6 @@ void setup()
             {
                 ActiveMultiScreen = i;
                 loadScreen(SCREEN_ID_SCR_MULTI);
-                //_ui_screen_change(&ui_ScrMulti, MY_ANIM, MY_ANIM_TIME, 0, &ui_ScrMulti_screen_init);
                 break;
             }
         }
@@ -467,22 +465,18 @@ void loop()
 
     if (msgBoxPending) 
     {
-        msgBoxPending = false; // Flag sofort zurücksetzen
+        msgBoxPending = false; 
         ShowMessageBox(msgBoxTitle, msgBoxText, msgBoxDelay, msgBoxOpa);
     }
-    if (savePeersRequested) //KI
+    if (savePeersRequested)
     {
-        savePeersRequested = false; // Flag zurücksetzen
-        
-        // Peers sicher im Haupt-Task speichern
+        savePeersRequested = false;
         SavePeers(); 
         
         if (Module.GetDebugMode()) 
         {
-            // Sichere UI-Anforderung abschicken
             ShowMessageBox("Saving...", "complete", 1500, 200);
             
-            // Dem LVGL-Task kurz Zeit geben, die MessageBox auch wirklich zu rendern
             for(int i = 0; i < 20; i++) {
                 lv_timer_handler();
                 delay(10);
@@ -1003,7 +997,6 @@ bool TogglePairMode() {
 void CalibVolt(float volt) {
     JsonDocument doc; String jsondata;
 
-    DEBUG3 ("CalibVolt aufgerufen\n\r");
     char mac[13];
 
     doc[SEND_CMD_JSON_FROM]  = MacByteToChar(mac, Module.GetBroadcastAddress());
@@ -1016,13 +1009,10 @@ void CalibVolt(float volt) {
     serializeJson(doc, jsondata);  
 
     JeepifySend(broadcastAddressAll, (uint8_t *) jsondata.c_str(), jsondata.length(), true);  
-        
-    DEBUG3 ("%s", jsondata.c_str());
 }
 void CalibAmp() 
 {
     JsonDocument doc; String jsondata;
-    Serial.println ("CalibAmp aufgerufen\n\r");
     char mac[13];
 
     doc[SEND_CMD_JSON_FROM]  = MacByteToChar(mac, Module.GetBroadcastAddress());

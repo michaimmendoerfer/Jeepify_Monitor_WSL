@@ -18,10 +18,79 @@ int StartScreenAktuellesEnde = 0;
 
 CompThing   *CompThingArray[4] = {NULL, NULL, NULL, NULL};
 #pragma region Init
+void RenameButton(lv_obj_t *Button, char *Name)
+{
+	lv_obj_t *Lbl = lv_obj_get_child(Button, 0);
+	if (Lbl) lv_label_set_text(Lbl, Name);
+}
+void RefontButton(lv_obj_t *Button, const lv_font_t *Font)
+{
+	lv_obj_t *Lbl = lv_obj_get_child(Button, 0);
+	if (Lbl) lv_obj_set_style_text_font(Lbl, Font, LV_PART_MAIN | LV_STATE_DEFAULT);
+}
+void FontUpdate()
+{
+	//Rubicon Zoom
+
+	//Schriftgrößen
+
+	//Start
+	lv_obj_set_style_text_font(objects.lbl_start_version    		MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);
+	
+	//Meter
+	lv_obj_set_style_text_font(objects.lbl_meter_peername,    		MY_FONT3, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.lbl_meter_periphname,  		MY_FONT3, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.lbl_meter_value,       		MY_FONT3, LV_PART_MAIN | LV_STATE_DEFAULT);
+	
+	//Switch
+	//PeriphChoice
+	lv_obj_set_style_text_font(objects.lbl_periphchoice_scrname,    MY_FONT3, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.lbl_periphchoice_periphname, MY_FONT3, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.lbl_periphchoice_type,       MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.lbl_periphchoice_online,     MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);
+	
+	//Peer
+	lv_obj_set_style_text_font(objects.lbl_peer_scrname,    		MY_FONT3, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.cnt_peer,    				MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);
+	
+	//Multi
+	lv_obj_set_style_text_font(objects.lbl_multi_scrname,           MY_FONT3, LV_PART_MAIN | LV_STATE_DEFAULT);
+	
+	//JSON
+	lv_obj_set_style_text_font(objects.lbl_json_scrname,            MY_FONT3, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.txt_json_1,				    MY_FONT1, LV_PART_MAIN | LV_STATE_DEFAULT);
+
+	//Volt
+	lv_obj_set_style_text_font(objects.lbl_volt_volt_value, 	    MY_FONT4, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.lbl_volt_info1,		 	    MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.lbl_volt_info2, 	    		MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);
+	//BtnVoltSave
+	
+	//Eichen
+	lv_obj_set_style_text_font(objects.lbl_eichen_scrname, 	    	MY_FONT3, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.lbl_eichen_1,		 	  	MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.btn_eichen_eichen_label,	  	MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);
+	
+	//Preferences	
+	lv_obj_set_style_text_font(objects.lbl_pref_scrname, 			MY_FONT3, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.lbl_pref_navi	, 			MY_FONT1, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.lbl_pref_timearc, 			MY_FONT1, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.lbl_pref_background,			MY_FONT1, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.lbl_pref_animation, 			MY_FONT1, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.lbl_pref_startscreen, 		MY_FONT1, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.lbl_pref_startscreen, 		MY_FONT1, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.btn_pref_startscreen_label, 	MY_FONT1, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.btn_pref_save_label,		 	MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);
+	
+	//Settings
+	lv_obj_set_style_text_font(objects.lbl_set_scrname, 			MY_FONT3, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.cnt_set, 			        MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);       
+}
 void picoUI_Init()
 {
 	create_screens();
 	Scr_Navi_Init();
+	FontUpdate();
 }
 #pragma endregion Init
 #pragma region Scr_Navi
@@ -40,7 +109,7 @@ void Scr_Navi_Init()
 	lv_obj_set_pos(Lbl_Navi_Volt, LV_PCT(60), LV_PCT(85));
 	lv_obj_set_size(Lbl_Navi_Volt, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
 	lv_obj_set_style_text_opa(Lbl_Navi_Volt, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
-	lv_obj_set_style_text_font(Lbl_Navi_Volt, &font_ubuntu_22, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(Lbl_Navi_Volt, MY_FONT1, LV_PART_MAIN | LV_STATE_DEFAULT);
 	lv_obj_set_style_transform_zoom(Lbl_Navi_Volt, 256, LV_PART_MAIN | LV_STATE_DEFAULT);
 	lv_obj_set_style_text_color(Lbl_Navi_Volt, lv_color_hex(0xb26314), LV_PART_MAIN | LV_STATE_DEFAULT);
 	lv_label_set_text(Lbl_Navi_Volt, "4.27V");
@@ -73,7 +142,6 @@ void Scr_Navi_Init()
 	lv_img_set_antialias(Img_Navi_Wifi, true);
 	lv_obj_set_size(Img_Navi_Wifi, 30, 25);
 
-	DEBUG3("Navi loaded\n\r");
 	static uint32_t user_data = 10;
 		
 	if (Timer_Scr_Navi) 

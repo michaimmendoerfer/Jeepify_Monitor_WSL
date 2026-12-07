@@ -3,8 +3,8 @@
 #include "screens.h"
 #include "colors.h"
 #include "ui.h"
-
 #include "picoUI/custom_functions.h"
+
 // Animation timeline helpers
 void pp_anim_stop_timelines_for_deleted_tree(lv_obj_t * root) {
     (void)root;
@@ -166,6 +166,18 @@ void btn_set_restart_clicked_cb(lv_event_t * e) {
 // Event callback for btn_peer_restart on clicked
 void btn_peer_restart_clicked_cb(lv_event_t * e) {
     Btn_Peer_Restart_clicked(e);
+}
+
+
+// Event callback for scr_multigauge on screen-loaded
+void scr_multigauge_screen_loaded_cb(lv_event_t * e) {
+    Scr_MultiGauge_loaded(e);
+}
+
+
+// Event callback for scr_multigauge on screen-unloaded
+void scr_multigauge_screen_unloaded_cb(lv_event_t * e) {
+    Scr_MultiGauge_unloaded(e);
 }
 
 

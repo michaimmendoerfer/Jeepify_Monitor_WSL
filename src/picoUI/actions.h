@@ -34,6 +34,8 @@ void btn_set_save_clicked_cb(lv_event_t * e);
 void btn_start_switch_clicked_cb(lv_event_t * e);
 void btn_set_restart_clicked_cb(lv_event_t * e);
 void btn_peer_restart_clicked_cb(lv_event_t * e);
+void scr_multigauge_screen_loaded_cb(lv_event_t * e);
+void scr_multigauge_screen_unloaded_cb(lv_event_t * e);
 void btn_peer_sleep_clicked_cb(lv_event_t * e);
 void btn_set_pair_clicked_cb(lv_event_t * e);
 void btn_peer_pair_clicked_cb(lv_event_t * e);

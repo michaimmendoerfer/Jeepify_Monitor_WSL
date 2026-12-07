@@ -289,7 +289,7 @@ void Scr_Navi_Timer_update(lv_timer_t * timer)
 #pragma endregion Scr_Navi
 #pragma region Scr_MultiGauge
 lv_timer_t *Timer_Scr_MultiGauge = NULL;
-void Scr_MutiGauge_loaded(lv_event_t * e)
+void Scr_MultiGauge_loaded(lv_event_t * e)
 {
 	static uint32_t user_data = 10;
 	if (Timer_Scr_MultiGauge) 
@@ -298,18 +298,27 @@ void Scr_MutiGauge_loaded(lv_event_t * e)
 	}
 	else 
 	{
-		Timer_Scr_MultiGauge = lv_timer_create(Scr_MutiGauge_Timer_update, 100,  &user_data);
+		Timer_Scr_MultiGauge = lv_timer_create(Scr_MultiGauge_Timer_update, 100,  &user_data);
 	}
 	ActiveScreen = &MultiGaugeScreen;
 }
-void Scr_MutiGauge_unloaded(lv_event_t * e)
+void Scr_MultiGauge_unloaded(lv_event_t * e)
 {
 	if (Timer_Scr_MultiGauge) lv_timer_del(Timer_Scr_MultiGauge);
 	Timer_Scr_MultiGauge = NULL;
 }
-void Btn_MutiGauge_Up_clicked(lv_event_t * e)
+void Btn_MultiGauge_Up_clicked(lv_event_t * e)
 {
 	lv_scr_load_anim(objects.scr_periphchoice, MY_ANIM, MY_ANIM_TIME, 0, false);
+}
+void Btn_MultiGauge_Volt_clicked(lv_event_t * e)
+{
+	if (PeriphList.size() > 0) 
+	{
+		MultiPosToChange = 3;
+		ActiveScreen = &MultiGaugeScreen;
+		lv_scr_load_anim(objects.scr_periphchoice, MY_ANIM, MY_ANIM_TIME, 0, false);
+	}
 }
 void Btn_MultiGauge_Verbrauch_clicked(lv_event_t * e)
 {
@@ -338,7 +347,7 @@ void Btn_MultiGauge_Load_clicked(lv_event_t * e)
 		lv_scr_load_anim(objects.scr_periphchoice, MY_ANIM, MY_ANIM_TIME, 0, false);
 	}
 }
-void Scr_MutiGauge_Timer_update(lv_timer_t * timer)
+void Scr_MultiGauge_Timer_update(lv_timer_t * timer)
 {
 	char buf[20];
 	int nk = 0;

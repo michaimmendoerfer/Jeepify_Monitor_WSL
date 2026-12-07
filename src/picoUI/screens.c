@@ -274,6 +274,10 @@ void create_screen_scr_multigauge() {
     }
 
     // Event callback registrations
+    lv_obj_add_flag(objects.scr_multigauge, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_event_cb(objects.scr_multigauge, scr_multigauge_screen_loaded_cb, LV_EVENT_SCREEN_LOADED, NULL);
+    lv_obj_add_flag(objects.scr_multigauge, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_event_cb(objects.scr_multigauge, scr_multigauge_screen_unloaded_cb, LV_EVENT_SCREEN_UNLOADED, NULL);
     lv_obj_add_flag(objects.btn_multigauge_verbrauch, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_add_event_cb(objects.btn_multigauge_verbrauch, btn_multigauge_verbrauch_clicked_cb, LV_EVENT_CLICKED, NULL);
     lv_obj_add_flag(objects.btn_multigauge_volt, LV_OBJ_FLAG_CLICKABLE);

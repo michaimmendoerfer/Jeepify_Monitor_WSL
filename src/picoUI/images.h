@@ -21,10 +21,12 @@ extern const lv_img_dsc_t kipp_1_off_120;
 extern const lv_img_dsc_t kipp_1_neutral_45;
 extern const lv_img_dsc_t kipp_1_neutral_120;
 extern const lv_img_dsc_t meter_scale_v;
+extern const lv_img_dsc_t icon_fridge_50;
 extern const lv_img_dsc_t kipp_1_on_45;
 extern const lv_img_dsc_t menubtn1_png;
 extern const lv_img_dsc_t menubtn2;
 extern const lv_img_dsc_t kipp_1_off_45;
+extern const lv_img_dsc_t icon_engine_50;
 extern const lv_img_dsc_t kipp_1_neutral_70;
 extern const lv_img_dsc_t kipp_1_on_120;
 extern const lv_img_dsc_t menubtn3;
@@ -35,10 +37,11 @@ extern const lv_img_dsc_t zeiger;
 extern const lv_img_dsc_t menubtn4;
 extern const lv_img_dsc_t meter_scale_a;
 extern const lv_img_dsc_t icon_wlan;
+extern const lv_img_dsc_t icon_solar_50;
 extern const lv_img_dsc_t jeepifybackground_png;
 extern const lv_img_dsc_t kipp_1_off_70;
 extern const lv_img_dsc_t meter_scale_w;
-extern const ext_img_desc_t images[21];
+extern const ext_img_desc_t images[24];
 
 
 #ifdef __cplusplus

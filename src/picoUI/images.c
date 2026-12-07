@@ -5,10 +5,12 @@
 #include "images/kipp_1_neutral_45.c"
 #include "images/kipp_1_neutral_120.c"
 #include "images/meter_scale_v.c"
+#include "images/icon_fridge_50.c"
 #include "images/kipp_1_on_45.c"
 #include "images/menubtn1_png.c"
 #include "images/menubtn2.c"
 #include "images/kipp_1_off_45.c"
+#include "images/icon_engine_50.c"
 #include "images/kipp_1_neutral_70.c"
 #include "images/kipp_1_on_120.c"
 #include "images/menubtn3.c"
@@ -19,18 +21,21 @@
 #include "images/menubtn4.c"
 #include "images/meter_scale_a.c"
 #include "images/icon_wlan.c"
+#include "images/icon_solar_50.c"
 #include "images/jeepifybackground_png.c"
 #include "images/kipp_1_off_70.c"
 #include "images/meter_scale_w.c"
-const ext_img_desc_t images[21] = {
+const ext_img_desc_t images[24] = {
     { "kipp_1_off_120", &kipp_1_off_120 },
     { "kipp_1_neutral_45", &kipp_1_neutral_45 },
     { "kipp_1_neutral_120", &kipp_1_neutral_120 },
     { "meter_scale_v", &meter_scale_v },
+    { "icon_fridge_50", &icon_fridge_50 },
     { "kipp_1_on_45", &kipp_1_on_45 },
     { "menubtn1_png", &menubtn1_png },
     { "menubtn2", &menubtn2 },
     { "kipp_1_off_45", &kipp_1_off_45 },
+    { "icon_engine_50", &icon_engine_50 },
     { "kipp_1_neutral_70", &kipp_1_neutral_70 },
     { "kipp_1_on_120", &kipp_1_on_120 },
     { "menubtn3", &menubtn3 },
@@ -41,6 +46,7 @@ const ext_img_desc_t images[21] = {
     { "menubtn4", &menubtn4 },
     { "meter_scale_a", &meter_scale_a },
     { "icon_wlan", &icon_wlan },
+    { "icon_solar_50", &icon_solar_50 },
     { "jeepifybackground_png", &jeepifybackground_png },
     { "kipp_1_off_70", &kipp_1_off_70 },
     { "meter_scale_w", &meter_scale_w }

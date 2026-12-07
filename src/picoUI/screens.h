@@ -9,6 +9,7 @@ extern "C" {
 #endif
 
 typedef struct _objects_t {
+    lv_obj_t *scr_multigauge;
     lv_obj_t *scr_periphchoice;
     lv_obj_t *scr_meter;
     lv_obj_t *scr_preferences;
@@ -64,7 +65,7 @@ typedef struct _objects_t {
     lv_obj_t *btn_volt_increase;
     lv_obj_t *button_1;
     lv_obj_t *txt_json_1;
-    lv_obj_t *scr_json_scrname;
+    lv_obj_t *lbl_json_scrname;
     lv_obj_t *btn_pref_save;
     lv_obj_t *lbl_pref_navi;
     lv_obj_t *switch_pref_navi;
@@ -75,7 +76,7 @@ typedef struct _objects_t {
     lv_obj_t *lbl_pref_animation;
     lv_obj_t *lbl_pref_startscreen;
     lv_obj_t *switch_pref_animation;
-    lv_obj_t *lbl_prev_scrname;
+    lv_obj_t *lbl_pref_scrname;
     lv_obj_t *btn_pref_startscreen_prev;
     lv_obj_t *btn_pref_startscreen_next;
     lv_obj_t *btn_pref_startscreen;
@@ -91,6 +92,21 @@ typedef struct _objects_t {
     lv_obj_t *lbl_periphchoice_type;
     lv_obj_t *lbl_periphchoice_online;
     lv_obj_t *lbl_periphchoice_periphname;
+    lv_obj_t *btn_multigauge_load;
+    lv_obj_t *btn_multigauge_solar;
+    lv_obj_t *btn_multigauge_verbrauch;
+    lv_obj_t *btn_multigauge_volt;
+    lv_obj_t *arc_multigauge_load;
+    lv_obj_t *arc_multigauge_solar;
+    lv_obj_t *arc_multigauge_verbrauch;
+    lv_obj_t *lbl_multigauge_volt;
+    lv_obj_t *lbl_multigauge_arcload;
+    lv_obj_t *lbl_multigauge_arcsolar;
+    lv_obj_t *lbl_multigauge_arcverbrauch;
+    lv_obj_t *img_multigauge_fridge;
+    lv_obj_t *img_multigauge_solar;
+    lv_obj_t *img_multigauge_load;
+    lv_obj_t *lbl_multigauge_scrname;
     lv_obj_t *btn_start_switch_label;
     lv_obj_t *btn_start_multi_label;
     lv_obj_t *btn_start_settings_label;
@@ -123,24 +139,32 @@ typedef struct _objects_t {
     lv_obj_t *btn_pref_startscreen_prev_label;
     lv_obj_t *btn_pref_startscreen_next_label;
     lv_obj_t *btn_pref_startscreen_label;
+    lv_obj_t *btn_multigauge_load_label;
+    lv_obj_t *btn_multigauge_solar_label;
+    lv_obj_t *btn_multigauge_verbrauch_label;
+    lv_obj_t *btn_multigauge_volt_label;
 } objects_t;
 
 extern objects_t objects;
 
 enum ScreensEnum {
-    SCREEN_ID_SCR_PERIPHCHOICE = 1,
-    SCREEN_ID_SCR_METER = 2,
-    SCREEN_ID_SCR_PREFERENCES = 3,
-    SCREEN_ID_SCR_JSON = 4,
-    SCREEN_ID_SCR_VOLT = 5,
-    SCREEN_ID_SCR_EICHEN = 6,
-    SCREEN_ID_SCR_PEER = 7,
-    SCREEN_ID_SCR_SETTINGS = 8,
-    SCREEN_ID_SCR_MULTI = 9,
-    SCREEN_ID_SCR_START = 10,
-    SCREEN_ID_SCR_SWITCH = 11,
+    SCREEN_ID_SCR_MULTIGAUGE = 1,
+    SCREEN_ID_SCR_PERIPHCHOICE = 2,
+    SCREEN_ID_SCR_METER = 3,
+    SCREEN_ID_SCR_PREFERENCES = 4,
+    SCREEN_ID_SCR_JSON = 5,
+    SCREEN_ID_SCR_VOLT = 6,
+    SCREEN_ID_SCR_EICHEN = 7,
+    SCREEN_ID_SCR_PEER = 8,
+    SCREEN_ID_SCR_SETTINGS = 9,
+    SCREEN_ID_SCR_MULTI = 10,
+    SCREEN_ID_SCR_START = 11,
+    SCREEN_ID_SCR_SWITCH = 12,
 };
 
+void create_screen_scr_multigauge();
+void tick_screen_scr_multigauge();
+void delete_screen_scr_multigauge();
 void create_screen_scr_periphchoice();
 void tick_screen_scr_periphchoice();
 void delete_screen_scr_periphchoice();

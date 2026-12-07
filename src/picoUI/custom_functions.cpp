@@ -18,16 +18,7 @@ int StartScreenAktuellesEnde = 0;
 
 CompThing   *CompThingArray[4] = {NULL, NULL, NULL, NULL};
 #pragma region Init
-void RenameButton(lv_obj_t *Button, char *Name)
-{
-	lv_obj_t *Lbl = lv_obj_get_child(Button, 0);
-	if (Lbl) lv_label_set_text(Lbl, Name);
-}
-void RefontButton(lv_obj_t *Button, const lv_font_t *Font)
-{
-	lv_obj_t *Lbl = lv_obj_get_child(Button, 0);
-	if (Lbl) lv_obj_set_style_text_font(Lbl, Font, LV_PART_MAIN | LV_STATE_DEFAULT);
-}
+
 void FontUpdate()
 {
 	//Rubicon Zoom
@@ -35,7 +26,7 @@ void FontUpdate()
 	//Schriftgrößen
 
 	//Start
-	lv_obj_set_style_text_font(objects.lbl_start_version    		MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.lbl_start_version,    		MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);
 	
 	//Meter
 	lv_obj_set_style_text_font(objects.lbl_meter_peername,    		MY_FONT3, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -43,6 +34,7 @@ void FontUpdate()
 	lv_obj_set_style_text_font(objects.lbl_meter_value,       		MY_FONT3, LV_PART_MAIN | LV_STATE_DEFAULT);
 	
 	//Switch
+
 	//PeriphChoice
 	lv_obj_set_style_text_font(objects.lbl_periphchoice_scrname,    MY_FONT3, LV_PART_MAIN | LV_STATE_DEFAULT);
 	lv_obj_set_style_text_font(objects.lbl_periphchoice_periphname, MY_FONT3, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -295,7 +287,202 @@ void Scr_Navi_Timer_update(lv_timer_t * timer)
 	lv_arc_set_value(Arc_Navi_TimeArc, TimeDiff / 100);
 }
 #pragma endregion Scr_Navi
-#pragma region Scr_Prev
+#pragma region Scr_MultiGauge
+lv_timer_t *Timer_Scr_MultiGauge = NULL;
+void Scr_MutiGauge_loaded(lv_event_t * e)
+{
+	static uint32_t user_data = 10;
+	if (Timer_Scr_MultiGauge) 
+	{
+		lv_timer_resume(Timer_Scr_MultiGauge);
+	}
+	else 
+	{
+		Timer_Scr_MultiGauge = lv_timer_create(Scr_MutiGauge_Timer_update, 100,  &user_data);
+	}
+	ActiveScreen = &MultiGaugeScreen;
+}
+void Scr_MutiGauge_unloaded(lv_event_t * e)
+{
+	if (Timer_Scr_MultiGauge) lv_timer_del(Timer_Scr_MultiGauge);
+	Timer_Scr_MultiGauge = NULL;
+}
+void Btn_MutiGauge_Up_clicked(lv_event_t * e)
+{
+	lv_scr_load_anim(objects.scr_periphchoice, MY_ANIM, MY_ANIM_TIME, 0, false);
+}
+void Btn_MultiGauge_Verbrauch_clicked(lv_event_t * e)
+{
+	if (PeriphList.size() > 0) 
+	{
+		MultiPosToChange = 2;
+		ActiveScreen = &MultiGaugeScreen;
+		lv_scr_load_anim(objects.scr_periphchoice, MY_ANIM, MY_ANIM_TIME, 0, false);
+	}
+}
+void Btn_MultiGauge_Solar_clicked(lv_event_t * e)
+{
+	if (PeriphList.size() > 0) 
+	{
+		MultiPosToChange = 1;
+		ActiveScreen = &MultiGaugeScreen;
+		lv_scr_load_anim(objects.scr_periphchoice, MY_ANIM, MY_ANIM_TIME, 0, false);
+	}
+}
+void Btn_MultiGauge_Load_clicked(lv_event_t * e)
+{
+	if (PeriphList.size() > 0) 
+	{
+		MultiPosToChange = 0;
+		ActiveScreen = &MultiGaugeScreen;
+		lv_scr_load_anim(objects.scr_periphchoice, MY_ANIM, MY_ANIM_TIME, 0, false);
+	}
+}
+void Scr_MutiGauge_Timer_update(lv_timer_t * timer)
+{
+	char buf[20];
+	int nk = 0;
+	float value = 0;
+    float GesamtBilanz = 0;
+	PeriphClass *_Periph[4] = {NULL, NULL, NULL, NULL};
+	
+	int AnzeigeArt = PRIM_AMP;
+
+	if (_Periph[0] && _Periph[1] && _Periph[2])
+		if (_Periph[0]->IsWatt() && _Periph[1]->IsWatt() && _Periph[2]->IsWatt()) AnzeigeArt = PRIM_WATT;
+
+	if (_Periph[0])
+	{
+		if (AnzeigeArt == PRIM_WATT) //Load
+		{
+			value = _Periph[0]->GetValue(V_VOLT) * _Periph[0]->GetValue(V_AMP);
+		}
+		else
+		{
+			value = _Periph[0]->GetValue(V_AMP);
+		}
+
+		GesamtBilanz += value;
+
+		if      (value<10)  nk = 2;
+		else if (value<100) nk = 1;
+		else                nk = 0;
+
+		if (value == -99) strcpy(buf, "--"); 
+		else dtostrf(value, 0, nk, buf);
+
+		if (AnzeigeArt == PRIM_WATT) strcat(buf, " W");
+		else strcat(buf, " A");
+
+		lv_label_set_text(objects.lbl_multigauge_arcload, buf);
+		lv_arc_set_value(objects.arc_multigauge_load, value);
+	}
+	else
+	{
+		lv_label_set_text(objects.lbl_multigauge_arcload, "---");
+		lv_arc_set_value(objects.arc_multigauge_load, 0);
+	}
+
+	if (_Periph[1])
+	{
+		if (AnzeigeArt == PRIM_WATT) //Solar
+		{
+			value = _Periph[1]->GetValue(V_VOLT) * _Periph[1]->GetValue(V_AMP);
+		}
+		else
+		{
+			value = _Periph[1]->GetValue(V_AMP);
+		}
+		
+		GesamtBilanz += value;
+
+		if      (value<10)  nk = 2;
+		else if (value<100) nk = 1;
+		else                nk = 0;
+
+		if (value == -99) strcpy(buf, "--"); 
+		else dtostrf(value, 0, nk, buf);
+
+		if (AnzeigeArt == PRIM_WATT) strcat(buf, " W");
+		else strcat(buf, " A");
+
+		lv_label_set_text(objects.lbl_multigauge_arcsolar, buf);
+		lv_arc_set_value(objects.arc_multigauge_solar, value);
+	}
+	else
+	{
+		lv_label_set_text(objects.lbl_multigauge_arcsolar, "---");
+		lv_arc_set_value(objects.arc_multigauge_solar, 0);
+	}
+
+	if (_Periph[2])
+	{
+		if (AnzeigeArt == PRIM_WATT) //Verbrauch
+		{
+			value = _Periph[2]->GetValue(V_VOLT) * _Periph[2]->GetValue(V_AMP);
+		}
+		else
+		{
+			value = _Periph[2]->GetValue(V_AMP);
+		}
+		
+		GesamtBilanz -= value;
+
+		if      (value<10)  nk = 2;
+		else if (value<100) nk = 1;
+		else                nk = 0;
+
+		if (value == -99) strcpy(buf, "--"); 
+		else dtostrf(value, 0, nk, buf);
+
+		if (AnzeigeArt == PRIM_WATT) strcat(buf, " W");
+		else strcat(buf, " A");
+
+		lv_label_set_text(objects.lbl_multigauge_arcverbrauch, buf);
+		lv_arc_set_value(objects.arc_multigauge_verbrauch, value);
+	}
+	else
+	{
+		lv_label_set_text(objects.lbl_multigauge_arcverbrauch, "---");
+		lv_arc_set_value(objects.arc_multigauge_verbrauch, 0);
+	}
+
+	if (_Periph[3])
+	{
+		value = _Periph[3]->GetValue(V_VOLT); //VMon
+		
+		if      (value<10)  nk = 2;
+		else if (value<100) nk = 1;
+		else                nk = 0;
+
+		if (value == -99) strcpy(buf, "--"); 
+		else dtostrf(value, 0, nk, buf);
+
+		strcat(buf, " V\n\r");
+	}
+	else
+	{
+		strcpy(buf, "---\n\r");
+	}
+	
+	value = GesamtBilanz;
+	char buf2[15];
+
+	if      (value<10)  nk = 2;
+	else if (value<100) nk = 1;
+	else                nk = 0;
+
+	if (value == -99) strcpy(buf2, "--"); 
+	else dtostrf(value, 0, nk, buf2);
+
+	if (AnzeigeArt == PRIM_WATT) strcat(buf, " W");
+	else strcat(buf, " A");
+	strcat(buf, buf2);
+	lv_label_set_text(objects.lbl_multigauge_volt, buf);
+}
+#pragma endregion Scr_MultiGauge
+
+#pragma region Scr_Pref
 static void Scr_Pref_SaveStartScreen()
 {
 	char buf[50];
@@ -406,9 +593,7 @@ void Scr_PeriphChoice_loaded(lv_event_t * e)
 {
     static uint32_t user_data = 10;
 	
-	DEBUG3("Periphchoice loaded begin\n\r");
 	if (!ActivePeriph) ActivePeriph = FindNextPeriph(NULL, NULL, SENS_TYPE_ALL, CIRCULAR);
-	
 	if (!ActivePeriph) return;
 
 	DEBUG3("PeriphChoice loaded - ActivePeriph = %s\n\r", ActivePeriph->GetName());
@@ -432,9 +617,9 @@ void Scr_PeriphChoice_unloaded(lv_event_t * e)
 }
 void Scr_PeriphChoice_Return(lv_event_t * e)
 {
-	//if (ActiveScreen == &MultiGaugeScreen)
-		//_ui_screen_change(&ui_ScrMultiGauge, MY_ANIM, MY_ANIM_TIME, 0, &ui_ScrMultiGauge_screen_init);
-	//else
+	if (ActiveScreen == &MultiGaugeScreen)
+		lv_scr_load_anim(objects.scr_multigauge, MY_ANIM, MY_ANIM_TIME, 0, false);
+	else
 		lv_scr_load_anim(objects.scr_multi, MY_ANIM, MY_ANIM_TIME, 0, false);
 }
 void Scr_PeriphChoice_FillScreen(lv_event_t * e)
@@ -1164,7 +1349,6 @@ void Btn_Settings_Save_clicked(lv_event_t * e)
 #pragma endregion Scr_Settings
 #pragma region Scr_Multi
 lv_timer_t *Timer_Scr_Multi = NULL;
-uint32_t TSLastClickMulti = -1;
 
 void Scr_Multi_Timer_update(lv_timer_t *timer)
 {
@@ -1256,7 +1440,6 @@ void Scr_Multi_loaded(lv_event_t * e)
 		Timer_Scr_Multi = lv_timer_create(Scr_Multi_Timer_update, 100,  &user_data);
 	}
 	ActiveScreen = &Screen[ActiveMultiScreen];
-	TSLastClickMulti = millis();
 }
 void Scr_Multi_unloaded(lv_event_t * e)
 {

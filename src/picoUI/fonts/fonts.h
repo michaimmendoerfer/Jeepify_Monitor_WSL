@@ -9,8 +9,10 @@ extern "C" {
 #endif
 
 /* Custom font declarations (externally visible const structs, no init needed) */
+extern const lv_font_t font_montserrat_18;
+extern const lv_font_t font_montserrat_22;
+extern const lv_font_t font_noto_sans_500_14;
 extern const lv_font_t font_rubik_14;
-extern const lv_font_t font_ubuntu_12;
 extern const lv_font_t font_ubuntu_16;
 extern const lv_font_t font_ubuntu_22;
 extern const lv_font_t font_ubuntu_32;

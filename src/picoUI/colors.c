@@ -6,10 +6,16 @@ const uint32_t asset_ad0808 = 0xad0808;
 
 // Common colors
 const uint32_t common_000000 = 0x000000;
+const uint32_t common_030032 = 0x030032;
 const uint32_t common_2196f3 = 0x2196f3;
+const uint32_t common_320000 = 0x320000;
+const uint32_t common_323200 = 0x323200;
 const uint32_t common_3d3d3d = 0x3d3d3d;
 const uint32_t common_9a0101 = 0x9a0101;
 const uint32_t common_b21515 = 0xb21515;
+const uint32_t common_be0404 = 0xbe0404;
+const uint32_t common_dbdbdb = 0xdbdbdb;
 const uint32_t common_ff0000 = 0xff0000;
+const uint32_t common_ffff00 = 0xffff00;
 const uint32_t common_ffffff = 0xffffff;
 

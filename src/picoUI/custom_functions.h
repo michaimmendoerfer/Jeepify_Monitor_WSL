@@ -14,6 +14,13 @@ void Scr_Navi_Init();
 void Scr_Navi_event(lv_event_t *e);
 void Scr_Navi_Timer_update(lv_timer_t * timer);
 
+void Scr_MutiGauge_loaded(lv_event_t * e);
+void Scr_MutiGauge_unloaded(lv_event_t * e);
+void Btn_MutiGauge_Up_clicked(lv_event_t * e);
+void Btn_MultiGauge_Verbrauch_clicked(lv_event_t * e);
+void Btn_MultiGauge_Solar_clicked(lv_event_t * e);
+void Btn_MultiGauge_Load_clicked(lv_event_t * e);
+void Scr_MutiGauge_Timer_update(lv_timer_t * timer);
 
 void Scr_Peer_loaded(lv_event_t * e);
 void Scr_Peer_unloaded(lv_event_t * e);

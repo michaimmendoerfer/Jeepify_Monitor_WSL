@@ -11,8 +11,10 @@
 
 const lv_font_t* ui_get_font_by_name(const char* name) {
     if (name == NULL) return NULL;
+    if (strcmp(name, "font_montserrat_18") == 0) return &font_montserrat_18;
+    if (strcmp(name, "font_montserrat_22") == 0) return &font_montserrat_22;
+    if (strcmp(name, "font_noto_sans_500_14") == 0) return &font_noto_sans_500_14;
     if (strcmp(name, "font_rubik_14") == 0) return &font_rubik_14;
-    if (strcmp(name, "font_ubuntu_12") == 0) return &font_ubuntu_12;
     if (strcmp(name, "font_ubuntu_16") == 0) return &font_ubuntu_16;
     if (strcmp(name, "font_ubuntu_22") == 0) return &font_ubuntu_22;
     if (strcmp(name, "font_ubuntu_32") == 0) return &font_ubuntu_32;

@@ -24,7 +24,7 @@ void loadScreen(enum ScreensEnum screenId) {
 
 void ui_init() {
     create_screens();
-    loadScreen(SCREEN_ID_SCR_PERIPHCHOICE);
+    loadScreen(SCREEN_ID_SCR_MULTIGAUGE);
 }
 
 void ui_tick() {

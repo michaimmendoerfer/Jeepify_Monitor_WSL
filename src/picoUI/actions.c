@@ -3,8 +3,8 @@
 #include "screens.h"
 #include "colors.h"
 #include "ui.h"
-#include "picoUI/custom_functions.h"
 
+#include "picoUI/custom_functions.h"
 // Animation timeline helpers
 void pp_anim_stop_timelines_for_deleted_tree(lv_obj_t * root) {
     (void)root;
@@ -43,6 +43,12 @@ void btn_start_settings_clicked_cb(lv_event_t * e) {
 }
 
 
+// Event callback for btn_multigauge_volt on clicked
+void btn_multigauge_volt_clicked_cb(lv_event_t * e) {
+    Btn_MultiGauge_Volt_clicked(e);
+}
+
+
 // Event callback for scr_switch on screen-loaded
 void scr_switch_screen_loaded_cb(lv_event_t * e) {
     Scr_Switch_loaded(e);
@@ -70,6 +76,18 @@ void btn_volt_save_clicked_cb(lv_event_t * e) {
 // Event callback for switch_pref_backgound on clicked
 void switch_pref_backgound_clicked_cb(lv_event_t * e) {
     Scr_Pref_event(e);
+}
+
+
+// Event callback for btn_multigauge_verbrauch on clicked
+void btn_multigauge_verbrauch_clicked_cb(lv_event_t * e) {
+    Btn_MultiGauge_Verbrauch_clicked(e);
+}
+
+
+// Event callback for img_multigauge_solar on clicked
+void img_multigauge_solar_clicked_cb(lv_event_t * e) {
+    Btn_MultiGauge_Solar_clicked(e);
 }
 
 
@@ -112,6 +130,12 @@ void btn_set_peers_clicked_cb(lv_event_t * e) {
 // Event callback for btn_set_reset on clicked
 void btn_set_reset_clicked_cb(lv_event_t * e) {
     Btn_Settings_Reset_clicked(e);
+}
+
+
+// Event callback for img_multigauge_load on clicked
+void img_multigauge_load_clicked_cb(lv_event_t * e) {
+    Btn_MultiGauge_Load_clicked(e);
 }
 
 

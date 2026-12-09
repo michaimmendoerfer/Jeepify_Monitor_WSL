@@ -14,10 +14,12 @@ extern "C" {
 #define PREF_SHOW_ANIM  3
 
 void picoUI_Init();
+void ShowBackground(bool show);
 
 void Scr_Navi_Init();
 void Scr_Navi_event(lv_event_t *e);
 void Scr_Navi_Timer_update(lv_timer_t * timer);
+extern lv_obj_t * Lbl_Navi_Volt;
 
 void Scr_MultiGauge_loaded(lv_event_t * e);
 void Scr_MultiGauge_unloaded(lv_event_t * e);
@@ -117,7 +119,6 @@ void Btn_PeriphChoice_Up_clicked(lv_event_t * e);
 void Scr_Pref_loaded(lv_event_t * e);
 void Scr_Pref_unloaded(lv_event_t * e);
 void Btn_Pref_StartScreen_Next_clicked(lv_event_t * e);
-void Btn_Pref_StartScreen_Prev_clicked(lv_event_t * e);
 void Btn_Pref_Save_clicked(lv_event_t * e);
 void Scr_Pref_event(lv_event_t *e);
 

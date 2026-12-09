@@ -46,6 +46,17 @@ void ShowBackground(bool show)
 		lv_obj_set_style_bg_img_src(objects.scr_eichen,       &jeepifybackground_png, LV_PART_MAIN | LV_STATE_DEFAULT);
 		lv_obj_set_style_bg_img_src(objects.scr_preferences,  &jeepifybackground_png, LV_PART_MAIN | LV_STATE_DEFAULT);
 		lv_obj_set_style_bg_img_src(objects.scr_settings,     &jeepifybackground_png, LV_PART_MAIN | LV_STATE_DEFAULT);
+
+		lv_obj_set_style_bg_color(objects.scr_start,        lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_color(objects.scr_switch,       lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_color(objects.scr_periphchoice, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_color(objects.scr_peer,         lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_color(objects.scr_multi,        lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_color(objects.scr_json,         lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_color(objects.scr_volt,         lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_color(objects.scr_eichen,       lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_color(objects.scr_preferences,  lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_color(objects.scr_settings,     lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
 	}
 }
 void FinalUpdate()
@@ -61,9 +72,12 @@ void FinalUpdate()
 	//Animationen
 	if (!bitRead(Module.GetPreferences(), 3)) MY_ANIM = LV_SCR_LOAD_ANIM_NONE;
 	
+	//Navi
+	lv_obj_set_style_text_font(Lbl_Navi_Volt,    					MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);
+
 	//Start
 	lv_obj_set_style_text_font(objects.lbl_start_version,    		MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);
-	
+		
 	//Meter
 	lv_obj_set_style_text_font(objects.lbl_meter_peername,    		MY_FONT3, LV_PART_MAIN | LV_STATE_DEFAULT);
 	lv_obj_set_style_text_font(objects.lbl_meter_periphname,  		MY_FONT3, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -93,6 +107,7 @@ void FinalUpdate()
 	lv_obj_set_style_text_font(objects.lbl_volt_volt_value, 	    MY_FONT4, LV_PART_MAIN | LV_STATE_DEFAULT);
 	lv_obj_set_style_text_font(objects.lbl_volt_info1,		 	    MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);
 	lv_obj_set_style_text_font(objects.lbl_volt_info2, 	    		MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);
+	//lv_obj_align(objects.lbl_volt_volt_value, LV_ALIGN_CENTER, 0, 0);
 	//BtnVoltSave
 	
 	//Eichen
@@ -102,13 +117,12 @@ void FinalUpdate()
 	
 	//Preferences	
 	lv_obj_set_style_text_font(objects.lbl_pref_scrname, 			MY_FONT3, LV_PART_MAIN | LV_STATE_DEFAULT);
-	lv_obj_set_style_text_font(objects.lbl_pref_navi	, 			MY_FONT1, LV_PART_MAIN | LV_STATE_DEFAULT);
-	lv_obj_set_style_text_font(objects.lbl_pref_timearc, 			MY_FONT1, LV_PART_MAIN | LV_STATE_DEFAULT);
-	lv_obj_set_style_text_font(objects.lbl_pref_background,			MY_FONT1, LV_PART_MAIN | LV_STATE_DEFAULT);
-	lv_obj_set_style_text_font(objects.lbl_pref_animation, 			MY_FONT1, LV_PART_MAIN | LV_STATE_DEFAULT);
-	lv_obj_set_style_text_font(objects.lbl_pref_startscreen, 		MY_FONT1, LV_PART_MAIN | LV_STATE_DEFAULT);
-	lv_obj_set_style_text_font(objects.lbl_pref_startscreen, 		MY_FONT1, LV_PART_MAIN | LV_STATE_DEFAULT);
-	lv_obj_set_style_text_font(objects.btn_pref_startscreen_label, 	MY_FONT1, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.lbl_pref_navi	, 			MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.lbl_pref_timearc, 			MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.lbl_pref_background,			MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.lbl_pref_animation, 			MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.lbl_pref_startscreen, 		MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.btn_pref_startscreen_label, 	MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);
 	lv_obj_set_style_text_font(objects.btn_pref_save_label,		 	MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);
 	
 	//Settings
@@ -120,6 +134,7 @@ void picoUI_Init()
 	create_screens();
 	Scr_Navi_Init();
 	FinalUpdate();
+	ShowBackground(bitRead(Module.GetPreferences(), PREF_SHOW_BG));
 }
 #pragma endregion Init
 #pragma region Scr_Navi
@@ -515,9 +530,9 @@ void Scr_Pref_SetButtons(uint32_t _Prefs)
 		lv_obj_clear_state(objects.switch_pref_timearc, LV_STATE_CHECKED);
 
 	if (bitRead(_Prefs, PREF_SHOW_BG)) 
-		lv_obj_add_state(objects.switch_pref_backgound, LV_STATE_CHECKED);
+		lv_obj_add_state(objects.switch_pref_background, LV_STATE_CHECKED);
 	else
-		lv_obj_clear_state(objects.switch_pref_backgound, LV_STATE_CHECKED);
+		lv_obj_clear_state(objects.switch_pref_background, LV_STATE_CHECKED);
 
 	if (bitRead(_Prefs, PREF_SHOW_ANIM)) 
 		lv_obj_add_state(objects.switch_pref_animation, LV_STATE_CHECKED);
@@ -547,6 +562,7 @@ void Scr_Pref_loaded(lv_event_t * e)
     preferences.end();
 
 	Scr_Pref_SetButtons(Prefs);
+	DEBUG3("Pref bei load = %d", Prefs);
 
 	lv_obj_t* label = lv_obj_get_child(objects.btn_pref_startscreen, 0);
 	lv_label_set_text(label, startScreen.c_str());
@@ -556,7 +572,8 @@ void Scr_Pref_unloaded(lv_event_t * e)
 	Prefs = Module.GetPreferences();
 
 	Scr_Pref_SetButtons(Prefs);
-	ShowBackground(Module.GetPreferences() & PREF_SHOW_BG);
+	ShowBackground(bitRead(Module.GetPreferences(), PREF_SHOW_BG));
+	DEBUG3("Pref bei unload = %d, Pref & PREF_SHOW_BG = %d", Prefs, Module.GetPreferences() & PREF_SHOW_BG);
 }
 void Scr_Pref_event(lv_event_t *e)
 {
@@ -581,7 +598,7 @@ void Scr_Pref_event(lv_event_t *e)
 			lv_obj_clear_flag(Arc_Navi_TimeArc, LV_OBJ_FLAG_HIDDEN);
 		} 
 	}
-	else if (target == objects.switch_pref_backgound)
+	else if (target == objects.switch_pref_background)
 	{
 		if  (lv_obj_has_state(target, LV_STATE_CHECKED)) lv_obj_clear_state(target,   LV_STATE_CHECKED);
 		else lv_obj_add_state(target, LV_STATE_CHECKED);
@@ -594,51 +611,36 @@ void Scr_Pref_event(lv_event_t *e)
 		else lv_obj_add_state(target, LV_STATE_CHECKED);
 	} 
 }
-void Btn_Pref_StartScreen_Prev_clicked(lv_event_t *e)
-{
-	if (StartScreenAktuellerStart > 0) 
-	{
-		// Das neue Ende ist genau das Semikolon vor unserem aktuellen Start
-		StartScreenAktuellesEnde = StartScreenAktuellerStart - 1;
-		
-		// Rückwärts nach dem vorherigen Semikolon suchen (vor dem neuen Ende)
-		int vorherigesSemikolon = StartScreenOptions.lastIndexOf('\n', StartScreenAktuellesEnde - 1);
-		
-		// Wenn keines gefunden wird (-1), sind wir wieder beim allerersten Wert (Index 0).
-		// Ansonsten liegt der Start direkt hinter dem gefundenen Semikolon.
-		if (vorherigesSemikolon == -1) 
-		{
-			StartScreenAktuellerStart = 0;
-		} 
-		else 
-		{
-			StartScreenAktuellerStart = vorherigesSemikolon + 1;
-		}
-		String wert = StartScreenOptions.substring(StartScreenAktuellerStart, StartScreenAktuellesEnde);
-    	lv_obj_t* label = lv_obj_get_child(objects.btn_pref_startscreen, 0);
-		lv_label_set_text(label, wert.c_str());
-	}
-}
 void Btn_Pref_StartScreen_Next_clicked(lv_event_t *e)
 {
-	if (StartScreenAktuellesEnde < StartScreenOptions.length()) 
+	lv_obj_t* label = lv_obj_get_child(objects.btn_pref_startscreen, 0);
+	String aktuellerWert = lv_label_get_text(label);
+	
+	// Aktuellen Text im Gesamt-String suchen
+	int start = StartScreenOptions.indexOf(aktuellerWert);
+	int naechsterStart = 0; // Standard: Falls nichts gefunden oder am Ende -> zurück zu "Menu" (Index 0)
+	
+	if (start != -1) 
 	{
-		// Der neue Start liegt direkt hinter dem aktuellen Semikolon
-		StartScreenAktuellerStart = StartScreenAktuellesEnde + 1;
+		// Zeilenumbruch hinter dem aktuellen Eintrag suchen
+		int ende = StartScreenOptions.indexOf('\n', start);
 		
-		// Nächstes Semikolon ab dem neuen Start suchen
-		StartScreenAktuellesEnde = StartScreenOptions.indexOf('\n', StartScreenAktuellerStart);
-		
-		// Wenn kein Semikolon mehr kommt, sind wir beim letzten Wert
-		if (StartScreenAktuellesEnde == -1) 
+		// Wenn noch ein Zeilenumbruch folgt, beginnt dahinter der nächste Eintrag
+		if (ende != -1 && (ende + 1) < StartScreenOptions.length()) 
 		{
-			StartScreenAktuellesEnde = StartScreenOptions.length();
+			naechsterStart = ende + 1;
 		}
-		
-		String wert = StartScreenOptions.substring(StartScreenAktuellerStart, StartScreenAktuellesEnde);
-		lv_obj_t* label = lv_obj_get_child(objects.btn_pref_startscreen, 0);
-		lv_label_set_text(label, wert.c_str());
-	} 
+	}
+	
+	// Ende des neuen Eintrags bestimmen
+	int naechstesEnde = StartScreenOptions.indexOf('\n', naechsterStart);
+	if (naechstesEnde == -1) 
+	{
+		naechstesEnde = StartScreenOptions.length();
+	}
+	
+	String neuerWert = StartScreenOptions.substring(naechsterStart, naechstesEnde);
+	lv_label_set_text(label, neuerWert.c_str());
 }	
 void Btn_Pref_Save_clicked(lv_event_t *e)
 {
@@ -652,24 +654,31 @@ void Btn_Pref_Save_clicked(lv_event_t *e)
 	#define SWITCH_CHECKED(obj) lv_obj_has_state(objects.switch_pref_##obj, LV_STATE_CHECKED)
 	if (SWITCH_CHECKED(animation)) 
 	{
+		DEBUG3("Animation checked\n\r");
 		bitSet(Prefs, PREF_SHOW_ANIM);
 		MY_ANIM = LV_SCR_LOAD_ANIM_FADE_ON;
 	}	
-	if (SWITCH_CHECKED(backgound)) 
+	if (SWITCH_CHECKED(background)) 
 	{
+		DEBUG3("Background checked\n\r");
 		bitSet(Prefs, PREF_SHOW_BG);
 	}
 	if (SWITCH_CHECKED(navi)) 
 	{
+		DEBUG3("Navi checked\n\r");
 		bitSet(Prefs, PREF_SHOW_NAVI);
 	}
 	if (SWITCH_CHECKED(timearc)) 
 	{
+		DEBUG3("Timearc checked\n\r");
 		bitSet(Prefs, PREF_SHOW_ARC);
 	}
 	#undef SWITCH_CHECKED
-
+	
 	Module.SetPreferences(Prefs);
+	DEBUG3("Pref bei save nach buttoncheck = %d", Prefs);
+	DEBUG3("Module.GetPreferences() bei save nach buttoncheck = %d", Module.GetPreferences());
+
 	preferences.begin("JeepifyInit", false);
 	if (preferences.getString("StartScreen", "") != buf)
 	{
@@ -1335,7 +1344,7 @@ void Btn_Volt_Increase_clicked(lv_event_t * e)
 {
 	if (ActivePeer) 
 	{
-		float volt = atoi(lv_label_get_text(objects.lbl_volt_volt_value));
+		float volt = atof(lv_label_get_text(objects.lbl_volt_volt_value));
 		volt += 0.1;
 		lv_label_set_text_fmt(objects.lbl_volt_volt_value, "%.2f", volt);
 	}
@@ -1344,7 +1353,7 @@ void Btn_Volt_Decrease_clicked(lv_event_t * e)
 {
 	if (ActivePeer) 
 	{
-		float volt = atoi(lv_label_get_text(objects.lbl_volt_volt_value));
+		float volt = atof(lv_label_get_text(objects.lbl_volt_volt_value));
 		volt -= 0.1;
 		lv_label_set_text_fmt(objects.lbl_volt_volt_value, "%.2f", volt);
 	}
@@ -1357,7 +1366,7 @@ void Btn_Volt_Save_clicked(lv_event_t * e)
 		CalibVolt(volt);
 		
     }
-    lv_scr_load_anim(objects.scr_peer, MY_ANIM, MY_ANIM_TIME, 0, false);
+    lv_scr_load_anim(objects.scr_peer, MY_ANIM, MY_ANIM_TIME, 1000, false);
 }
 void Scr_Volt_unloaded(lv_event_t * e)
 {

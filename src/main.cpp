@@ -368,6 +368,7 @@ void setup()
         buf[sizeof(buf) - 1] = '\0';
     preferences.end();
 
+    DEBUG3("Preferences nach setup: %d", Module.GetPreferences());
     GetPeers();
     RegisterPeers();
     ReportAll();

@@ -527,7 +527,7 @@ void create_screen_scr_preferences() {
             // btn_pref_save
             lv_obj_t *obj = lv_btn_create(parent_obj);
             objects.btn_pref_save = obj;
-            lv_obj_set_pos(obj, LV_PCT(42), LV_PCT(75));
+            lv_obj_set_pos(obj, LV_PCT(40), LV_PCT(74));
             lv_obj_set_size(obj, LV_PCT(20), LV_PCT(10));
             lv_obj_set_style_bg_color(obj, lv_color_hex(common_9a0101), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_bg_opa(obj, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -560,9 +560,9 @@ void create_screen_scr_preferences() {
             // lbl_pref_navi
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.lbl_pref_navi = obj;
-            lv_obj_set_pos(obj, LV_PCT(15), LV_PCT(18));
+            lv_obj_set_pos(obj, LV_PCT(25), LV_PCT(19));
             lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-            lv_label_set_text(obj, "Show navigation buttons");
+            lv_label_set_text(obj, "Navi buttons");
         }
         {
             // switch_pref_navi
@@ -575,14 +575,14 @@ void create_screen_scr_preferences() {
             // lbl_pref_background
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.lbl_pref_background = obj;
-            lv_obj_set_pos(obj, LV_PCT(15), LV_PCT(38));
+            lv_obj_set_pos(obj, LV_PCT(25), LV_PCT(37));
             lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-            lv_label_set_text(obj, "Show background");
+            lv_label_set_text(obj, "Background");
         }
         {
-            // switch_pref_backgound
+            // switch_pref_background
             lv_obj_t *obj = lv_switch_create(parent_obj);
-            objects.switch_pref_backgound = obj;
+            objects.switch_pref_background = obj;
             lv_obj_set_pos(obj, LV_PCT(71), LV_PCT(36));
             lv_obj_set_size(obj, 50, 26);
         }
@@ -590,30 +590,30 @@ void create_screen_scr_preferences() {
             // lbl_pref_timearc
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.lbl_pref_timearc = obj;
-            lv_obj_set_pos(obj, LV_PCT(15), LV_PCT(28));
+            lv_obj_set_pos(obj, LV_PCT(25), LV_PCT(28));
             lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-            lv_label_set_text(obj, "Show elapsed time");
+            lv_label_set_text(obj, "Time-Arc");
         }
         {
             // switch_pref_timearc
             lv_obj_t *obj = lv_switch_create(parent_obj);
             objects.switch_pref_timearc = obj;
-            lv_obj_set_pos(obj, LV_PCT(71), LV_PCT(28));
+            lv_obj_set_pos(obj, LV_PCT(71), LV_PCT(27));
             lv_obj_set_size(obj, 50, 26);
         }
         {
             // lbl_pref_animation
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.lbl_pref_animation = obj;
-            lv_obj_set_pos(obj, LV_PCT(15), LV_PCT(48));
+            lv_obj_set_pos(obj, LV_PCT(25), LV_PCT(46));
             lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-            lv_label_set_text(obj, "Show screen animations");
+            lv_label_set_text(obj, "Animations");
         }
         {
             // lbl_pref_startscreen
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.lbl_pref_startscreen = obj;
-            lv_obj_set_pos(obj, LV_PCT(15), LV_PCT(57));
+            lv_obj_set_pos(obj, LV_PCT(31), LV_PCT(59));
             lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
             lv_label_set_text(obj, "StartScreen");
         }
@@ -628,8 +628,8 @@ void create_screen_scr_preferences() {
             // lbl_pref_scrname
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.lbl_pref_scrname = obj;
-            lv_obj_set_pos(obj, LV_PCT(35), LV_PCT(7));
-            lv_obj_set_size(obj, LV_PCT(30), LV_PCT(7));
+            lv_obj_set_pos(obj, LV_PCT(25), LV_PCT(7));
+            lv_obj_set_size(obj, LV_PCT(50), LV_PCT(7));
             lv_obj_set_style_text_letter_space(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_line_space(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_align(obj, 2, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -639,37 +639,11 @@ void create_screen_scr_preferences() {
             lv_label_set_text(obj, "Preferences");
         }
         {
-            // btn_pref_startscreen_prev
-            lv_obj_t *obj = lv_btn_create(parent_obj);
-            objects.btn_pref_startscreen_prev = obj;
-            lv_obj_set_pos(obj, LV_PCT(10), LV_PCT(64));
-            lv_obj_set_size(obj, LV_PCT(10), LV_PCT(7));
-            lv_obj_set_style_bg_color(obj, lv_color_hex(common_9a0101), LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_bg_opa(obj, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_border_side(obj, 15, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_border_color(obj, lv_color_hex(common_ffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_border_width(obj, 2, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_radius(obj, 15, LV_PART_MAIN | LV_STATE_CHECKED);
-            lv_obj_set_style_radius(obj, 15, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_bg_color(obj, lv_color_hex(common_ff0000), LV_PART_MAIN | LV_STATE_CHECKED);
-            lv_obj_set_style_bg_opa(obj, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_CHECKED);
-            {
-                lv_obj_t *parent_obj = obj;
-                {
-                    // btn_pref_startscreen_prev_label
-                    lv_obj_t *obj = lv_label_create(parent_obj);
-                    objects.btn_pref_startscreen_prev_label = obj;
-                    lv_label_set_text(obj, "<");
-                    lv_obj_center(obj);
-                }
-            }
-        }
-        {
             // btn_pref_startscreen_next
             lv_obj_t *obj = lv_btn_create(parent_obj);
             objects.btn_pref_startscreen_next = obj;
             lv_obj_set_pos(obj, LV_PCT(80), LV_PCT(64));
-            lv_obj_set_size(obj, LV_PCT(10), LV_PCT(7));
+            lv_obj_set_size(obj, LV_PCT(10), LV_PCT(8));
             lv_obj_set_style_bg_color(obj, lv_color_hex(common_9a0101), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_bg_opa(obj, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_border_side(obj, 15, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -694,17 +668,12 @@ void create_screen_scr_preferences() {
             // btn_pref_startscreen
             lv_obj_t *obj = lv_btn_create(parent_obj);
             objects.btn_pref_startscreen = obj;
-            lv_obj_set_pos(obj, LV_PCT(25), LV_PCT(64));
-            lv_obj_set_size(obj, LV_PCT(50), LV_PCT(7));
-            lv_obj_set_style_bg_color(obj, lv_color_hex(common_9a0101), LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_bg_opa(obj, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_pos(obj, LV_PCT(11), LV_PCT(64));
+            lv_obj_set_size(obj, LV_PCT(64), LV_PCT(8));
             lv_obj_set_style_border_side(obj, 15, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_border_color(obj, lv_color_hex(common_ffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_border_color(obj, lv_color_hex(common_a2a2a2), LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_border_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_border_width(obj, 2, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_radius(obj, 15, LV_PART_MAIN | LV_STATE_CHECKED);
-            lv_obj_set_style_radius(obj, 15, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_bg_color(obj, lv_color_hex(common_ff0000), LV_PART_MAIN | LV_STATE_CHECKED);
-            lv_obj_set_style_bg_opa(obj, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_CHECKED);
             {
                 lv_obj_t *parent_obj = obj;
                 {
@@ -727,14 +696,12 @@ void create_screen_scr_preferences() {
     lv_obj_add_event_cb(objects.btn_pref_save, btn_pref_save_clicked_cb, LV_EVENT_CLICKED, NULL);
     lv_obj_add_flag(objects.switch_pref_navi, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_add_event_cb(objects.switch_pref_navi, switch_pref_navi_clicked_cb, LV_EVENT_CLICKED, NULL);
-    lv_obj_add_flag(objects.switch_pref_backgound, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_add_event_cb(objects.switch_pref_backgound, switch_pref_backgound_clicked_cb, LV_EVENT_CLICKED, NULL);
+    lv_obj_add_flag(objects.switch_pref_background, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_event_cb(objects.switch_pref_background, switch_pref_background_clicked_cb, LV_EVENT_CLICKED, NULL);
     lv_obj_add_flag(objects.switch_pref_timearc, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_add_event_cb(objects.switch_pref_timearc, switch_pref_timearc_clicked_cb, LV_EVENT_CLICKED, NULL);
     lv_obj_add_flag(objects.switch_pref_animation, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_add_event_cb(objects.switch_pref_animation, switch_pref_animation_clicked_cb, LV_EVENT_CLICKED, NULL);
-    lv_obj_add_flag(objects.btn_pref_startscreen_prev, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_add_event_cb(objects.btn_pref_startscreen_prev, btn_pref_startscreen_prev_clicked_cb, LV_EVENT_CLICKED, NULL);
     lv_obj_add_flag(objects.btn_pref_startscreen_next, LV_OBJ_FLAG_CLICKABLE);
     lv_obj_add_event_cb(objects.btn_pref_startscreen_next, btn_pref_startscreen_next_clicked_cb, LV_EVENT_CLICKED, NULL);
     lv_obj_add_flag(objects.btn_pref_startscreen, LV_OBJ_FLAG_CLICKABLE);
@@ -1855,7 +1822,7 @@ void create_screen_scr_start() {
             // lbl_start_version
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.lbl_start_version = obj;
-            lv_obj_set_pos(obj, LV_PCT(78), LV_PCT(53));
+            lv_obj_set_pos(obj, LV_PCT(28), LV_PCT(85));
             lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
             lv_obj_set_style_text_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_font(obj, &font_ubuntu_16, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -1918,7 +1885,7 @@ void create_screen_scr_start() {
             lv_obj_t *obj = lv_btn_create(parent_obj);
             objects.btn_start_settings = obj;
             lv_obj_set_pos(obj, LV_PCT(55), LV_PCT(55));
-            lv_obj_set_size(obj, LV_PCT(23), LV_PCT(23));
+            lv_obj_set_size(obj, LV_PCT(25), LV_PCT(25));
             lv_obj_set_style_bg_color(obj, lv_color_hex(common_3d3d3d), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_border_width(obj, 2, LV_PART_MAIN | LV_STATE_PRESSED);
             lv_obj_set_style_border_side(obj, 15, LV_PART_MAIN | LV_STATE_PRESSED);
@@ -1979,7 +1946,7 @@ void create_screen_scr_start() {
             lv_obj_set_pos(obj, LV_PCT(22), LV_PCT(45));
             lv_obj_set_size(obj, LV_PCT(56), LV_PCT(4));
             lv_img_set_src(obj, &rubicon);
-            lv_img_set_antialias(obj, true);
+            lv_img_set_antialias(obj, false);
         }
     }
 
@@ -2140,15 +2107,13 @@ void delete_screen_scr_preferences() {
     objects.lbl_pref_navi = 0;
     objects.switch_pref_navi = 0;
     objects.lbl_pref_background = 0;
-    objects.switch_pref_backgound = 0;
+    objects.switch_pref_background = 0;
     objects.lbl_pref_timearc = 0;
     objects.switch_pref_timearc = 0;
     objects.lbl_pref_animation = 0;
     objects.lbl_pref_startscreen = 0;
     objects.switch_pref_animation = 0;
     objects.lbl_pref_scrname = 0;
-    objects.btn_pref_startscreen_prev = 0;
-    objects.btn_pref_startscreen_prev_label = 0;
     objects.btn_pref_startscreen_next = 0;
     objects.btn_pref_startscreen_next_label = 0;
     objects.btn_pref_startscreen = 0;

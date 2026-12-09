@@ -3,6 +3,7 @@
 #include "screens.h"
 #include "colors.h"
 #include "ui.h"
+
 #include "picoUI/custom_functions.h"
 
 // Animation timeline helpers
@@ -70,12 +71,6 @@ void btn_peer_volt_clicked_cb(lv_event_t * e) {
 // Event callback for btn_volt_save on clicked
 void btn_volt_save_clicked_cb(lv_event_t * e) {
     Btn_Volt_Save_clicked(e);
-}
-
-
-// Event callback for switch_pref_backgound on clicked
-void switch_pref_backgound_clicked_cb(lv_event_t * e) {
-    Scr_Pref_event(e);
 }
 
 
@@ -235,12 +230,6 @@ void scr_start_screen_unloaded_cb(lv_event_t * e) {
 }
 
 
-// Event callback for btn_pref_startscreen_prev on clicked
-void btn_pref_startscreen_prev_clicked_cb(lv_event_t * e) {
-    Btn_Pref_StartScreen_Prev_clicked(e);
-}
-
-
 // Event callback for btn_set_json on clicked
 void btn_set_json_clicked_cb(lv_event_t * e) {
     lv_scr_load_anim(objects.scr_json, LV_SCR_LOAD_ANIM_FADE_IN, 500, 0, false);
@@ -333,6 +322,12 @@ void button_1_clicked_cb(lv_event_t * e) {
 
 // Event callback for switch_pref_navi on clicked
 void switch_pref_navi_clicked_cb(lv_event_t * e) {
+    Scr_Pref_event(e);
+}
+
+
+// Event callback for switch_pref_background on clicked
+void switch_pref_background_clicked_cb(lv_event_t * e) {
     Scr_Pref_event(e);
 }
 

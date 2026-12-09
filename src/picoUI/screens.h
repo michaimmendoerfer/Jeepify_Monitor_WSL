@@ -70,14 +70,13 @@ typedef struct _objects_t {
     lv_obj_t *lbl_pref_navi;
     lv_obj_t *switch_pref_navi;
     lv_obj_t *lbl_pref_background;
-    lv_obj_t *switch_pref_backgound;
+    lv_obj_t *switch_pref_background;
     lv_obj_t *lbl_pref_timearc;
     lv_obj_t *switch_pref_timearc;
     lv_obj_t *lbl_pref_animation;
     lv_obj_t *lbl_pref_startscreen;
     lv_obj_t *switch_pref_animation;
     lv_obj_t *lbl_pref_scrname;
-    lv_obj_t *btn_pref_startscreen_prev;
     lv_obj_t *btn_pref_startscreen_next;
     lv_obj_t *btn_pref_startscreen;
     lv_obj_t *img_meter_base;
@@ -136,7 +135,6 @@ typedef struct _objects_t {
     lv_obj_t *btn_volt_increase_label;
     lv_obj_t *button_1_label;
     lv_obj_t *btn_pref_save_label;
-    lv_obj_t *btn_pref_startscreen_prev_label;
     lv_obj_t *btn_pref_startscreen_next_label;
     lv_obj_t *btn_pref_startscreen_label;
     lv_obj_t *btn_multigauge_load_label;

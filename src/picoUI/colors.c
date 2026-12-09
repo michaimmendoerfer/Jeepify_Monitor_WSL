@@ -12,6 +12,7 @@ const uint32_t common_320000 = 0x320000;
 const uint32_t common_323200 = 0x323200;
 const uint32_t common_3d3d3d = 0x3d3d3d;
 const uint32_t common_9a0101 = 0x9a0101;
+const uint32_t common_a2a2a2 = 0xa2a2a2;
 const uint32_t common_b21515 = 0xb21515;
 const uint32_t common_be0404 = 0xbe0404;
 const uint32_t common_dbdbdb = 0xdbdbdb;

@@ -8,6 +8,11 @@
 extern "C" {
 #endif
 
+#define PREF_SHOW_NAVI  0
+#define PREF_SHOW_ARC   1
+#define PREF_SHOW_BG    2
+#define PREF_SHOW_ANIM  3
+
 void picoUI_Init();
 
 void Scr_Navi_Init();
@@ -62,7 +67,6 @@ void Btn_Multi2_clicked(lv_event_t * e);
 void Btn_Multi3_clicked(lv_event_t * e);
 void Btn_Multi4_clicked(lv_event_t * e);
 void Scr_Multi_clicked(lv_event_t * e);
-
 
 void Scr_Settings_loaded(lv_event_t * e);
 void Scr_Settings_unloaded(lv_event_t * e);

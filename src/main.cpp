@@ -28,6 +28,8 @@ const char *ArrPeriph[MAX_PERIPHERALS]   = {"P0", "P1", "P2", "P3", "P4", "P5", 
 
 int PeerCount;
 Preferences preferences;
+int PreferencesBits = 0;
+
 uint8_t broadcastAddressAll[6] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
 const char *broadCastAddressAllC = "FFFFFFFFFFFF";
 
@@ -38,6 +40,8 @@ PeerClass Module;
 KnobStruct Knob;
 
 char jsondataBuf[ESP_MAX_LEN+1];
+
+lv_scr_load_anim_t MY_ANIM = LV_SCR_LOAD_ANIM_FADE_ON;
 
 uint32_t TSPing          = 0;
 
@@ -55,8 +59,6 @@ int ActiveMultiScreen;
 PeriphClass *ActivePeriphSensor;
 PeriphClass *ActivePeriphSwitch;
 PeriphClass *ActivePeriphShown;
-
-
 
 // Flags für asynchrone MessageBox-Aufrufe aus dem WiFi-Callback
 volatile bool msgBoxPending = false;
@@ -361,6 +363,7 @@ void setup()
         Module.SetDebugMode(preferences.getBool("DebugMode", true));
         Module.SetSleepMode(preferences.getBool("SleepMode", false));
         Module.SetName(preferences.getString("ModuleName", NODE_NAME).c_str());
+        Module.SetPreferences(preferences.getUInt("Preferences", 0));
         strncpy(buf, preferences.getString("StartScreen", "Menu").c_str(), sizeof(buf) - 1);
         buf[sizeof(buf) - 1] = '\0';
     preferences.end();
@@ -622,6 +625,13 @@ void loop()
             } 
         }
         else if (active_screen == objects.scr_preferences) 
+        {
+            if (GestureUpRecognized)
+            {
+                lv_scr_load_anim(objects.scr_start, MY_ANIM, MY_ANIM_TIME, 0, false);
+            } 
+        }
+        else if (active_screen == objects.scr_json) 
         {
             if (GestureUpRecognized)
             {
@@ -1052,6 +1062,18 @@ char *MacByteToChar(char *MAC, const uint8_t *mac)
     return MAC;
 }
 
+char *FormatValue(float value, char *buf)
+{
+    int nk;
+    
+    if      (value<10)  nk = 2;
+    else if (value<100) nk = 1;
+    else                nk = 0;
+
+    if (value == -99) strcpy(buf, "--"); 
+    else dtostrf(value, 0, nk, buf);
+    return buf;
+}
 // 3.4.1 void OnDataSent(const wifi_tx_info_t *tx_info, esp_now_send_status_t status)
 void OnDataSent(const uint8_t *tx_info, esp_now_send_status_t status)
 { 

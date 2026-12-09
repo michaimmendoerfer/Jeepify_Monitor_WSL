@@ -1,8 +1,9 @@
 #ifndef JEEPIFY_H
 #define JEEPIFY_H
-// Version 3.48
+// Version 3.50
 
 #include <Arduino.h>
+#include <lvgl.h>
 
 #define ESP_MAX_LEN 1470
 
@@ -74,8 +75,8 @@
 
 #define JEEPIFY_SEND_MAX_TRIES 10
 
-#define MY_ANIM 	 LV_SCR_LOAD_ANIM_FADE_ON
-#define MY_ANIM_TIME 50
+extern lv_scr_load_anim_t MY_ANIM;
+#define    MY_ANIM_TIME 50
 
 // Module-Types
 #define SWITCH_1_WAY        1

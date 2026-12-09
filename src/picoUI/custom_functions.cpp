@@ -19,12 +19,48 @@ int StartScreenAktuellesEnde = 0;
 CompThing   *CompThingArray[4] = {NULL, NULL, NULL, NULL};
 #pragma region Init
 
-void FontUpdate()
+void ShowBackground(bool show)
+{
+	if (!show)
+	{
+		lv_obj_set_style_bg_img_src(objects.scr_start,        NULL, LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_img_src(objects.scr_switch,       NULL, LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_img_src(objects.scr_periphchoice, NULL, LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_img_src(objects.scr_peer,         NULL, LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_img_src(objects.scr_multi,        NULL, LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_img_src(objects.scr_json,         NULL, LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_img_src(objects.scr_volt,         NULL, LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_img_src(objects.scr_eichen,       NULL, LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_img_src(objects.scr_preferences,  NULL, LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_img_src(objects.scr_settings,     NULL, LV_PART_MAIN | LV_STATE_DEFAULT);
+	}
+	else
+	{
+		lv_obj_set_style_bg_img_src(objects.scr_start,        &jeepifybackground_png, LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_img_src(objects.scr_switch,       &jeepifybackground_png, LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_img_src(objects.scr_periphchoice, &jeepifybackground_png, LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_img_src(objects.scr_peer,         &jeepifybackground_png, LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_img_src(objects.scr_multi,        &jeepifybackground_png, LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_img_src(objects.scr_json,         &jeepifybackground_png, LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_img_src(objects.scr_volt,         &jeepifybackground_png, LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_img_src(objects.scr_eichen,       &jeepifybackground_png, LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_img_src(objects.scr_preferences,  &jeepifybackground_png, LV_PART_MAIN | LV_STATE_DEFAULT);
+		lv_obj_set_style_bg_img_src(objects.scr_settings,     &jeepifybackground_png, LV_PART_MAIN | LV_STATE_DEFAULT);
+	}
+}
+void FinalUpdate()
 {
 	//Rubicon Zoom
+	float newSize = 400*SCREEN_RES_HOR/360;
+	lv_img_set_zoom(objects.img_start_rubicon, 256*LV_HOR_RES/240);
 
-	//Schriftgrößen
-
+	// Background
+	if (!bitRead(Module.GetPreferences(), 2)) ShowBackground(false);
+	else ShowBackground(true);	
+	
+	//Animationen
+	if (!bitRead(Module.GetPreferences(), 3)) MY_ANIM = LV_SCR_LOAD_ANIM_NONE;
+	
 	//Start
 	lv_obj_set_style_text_font(objects.lbl_start_version,    		MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);
 	
@@ -34,6 +70,7 @@ void FontUpdate()
 	lv_obj_set_style_text_font(objects.lbl_meter_value,       		MY_FONT3, LV_PART_MAIN | LV_STATE_DEFAULT);
 	
 	//Switch
+	//lv_img_set_zoom(ui_ImgPeerChoice, 256*LV_HOR_RES/240);
 
 	//PeriphChoice
 	lv_obj_set_style_text_font(objects.lbl_periphchoice_scrname,    MY_FONT3, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -82,7 +119,7 @@ void picoUI_Init()
 {
 	create_screens();
 	Scr_Navi_Init();
-	FontUpdate();
+	FinalUpdate();
 }
 #pragma endregion Init
 #pragma region Scr_Navi
@@ -350,10 +387,8 @@ void Btn_MultiGauge_Load_clicked(lv_event_t * e)
 void Scr_MultiGauge_Timer_update(lv_timer_t * timer)
 {
 	char buf[20];
-	int nk = 0;
-	float value = 0;
-    float GesamtBilanz = 0;
-	PeriphClass *_Periph[4] = {NULL, NULL, NULL, NULL};
+	float value[3] = {0, 0, 0};
+    PeriphClass *_Periph[4] = {NULL, NULL, NULL, NULL};
 	
 	int AnzeigeArt = PRIM_AMP;
 
@@ -364,27 +399,19 @@ void Scr_MultiGauge_Timer_update(lv_timer_t * timer)
 	{
 		if (AnzeigeArt == PRIM_WATT) //Load
 		{
-			value = _Periph[0]->GetValue(V_VOLT) * _Periph[0]->GetValue(V_AMP);
+			value[0] = _Periph[0]->GetValue(V_VOLT) * _Periph[0]->GetValue(V_AMP);
 		}
 		else
 		{
-			value = _Periph[0]->GetValue(V_AMP);
+			value[0] = _Periph[0]->GetValue(V_AMP);
 		}
 
-		GesamtBilanz += value;
-
-		if      (value<10)  nk = 2;
-		else if (value<100) nk = 1;
-		else                nk = 0;
-
-		if (value == -99) strcpy(buf, "--"); 
-		else dtostrf(value, 0, nk, buf);
-
+		FormatValue(value[0], buf);
 		if (AnzeigeArt == PRIM_WATT) strcat(buf, " W");
 		else strcat(buf, " A");
 
 		lv_label_set_text(objects.lbl_multigauge_arcload, buf);
-		lv_arc_set_value(objects.arc_multigauge_load, value);
+		lv_arc_set_value(objects.arc_multigauge_load, value[0]);
 	}
 	else
 	{
@@ -396,27 +423,19 @@ void Scr_MultiGauge_Timer_update(lv_timer_t * timer)
 	{
 		if (AnzeigeArt == PRIM_WATT) //Solar
 		{
-			value = _Periph[1]->GetValue(V_VOLT) * _Periph[1]->GetValue(V_AMP);
+			value[1] = _Periph[1]->GetValue(V_VOLT) * _Periph[1]->GetValue(V_AMP);
 		}
 		else
 		{
-			value = _Periph[1]->GetValue(V_AMP);
+			value[1] = _Periph[1]->GetValue(V_AMP);
 		}
 		
-		GesamtBilanz += value;
-
-		if      (value<10)  nk = 2;
-		else if (value<100) nk = 1;
-		else                nk = 0;
-
-		if (value == -99) strcpy(buf, "--"); 
-		else dtostrf(value, 0, nk, buf);
-
+		FormatValue(value[1], buf);
 		if (AnzeigeArt == PRIM_WATT) strcat(buf, " W");
 		else strcat(buf, " A");
 
 		lv_label_set_text(objects.lbl_multigauge_arcsolar, buf);
-		lv_arc_set_value(objects.arc_multigauge_solar, value);
+		lv_arc_set_value(objects.arc_multigauge_solar, value[1]);
 	}
 	else
 	{
@@ -428,27 +447,19 @@ void Scr_MultiGauge_Timer_update(lv_timer_t * timer)
 	{
 		if (AnzeigeArt == PRIM_WATT) //Verbrauch
 		{
-			value = _Periph[2]->GetValue(V_VOLT) * _Periph[2]->GetValue(V_AMP);
+			value[2] = _Periph[2]->GetValue(V_VOLT) * _Periph[2]->GetValue(V_AMP);
 		}
 		else
 		{
-			value = _Periph[2]->GetValue(V_AMP);
+			value[2] = _Periph[2]->GetValue(V_AMP);
 		}
 		
-		GesamtBilanz -= value;
-
-		if      (value<10)  nk = 2;
-		else if (value<100) nk = 1;
-		else                nk = 0;
-
-		if (value == -99) strcpy(buf, "--"); 
-		else dtostrf(value, 0, nk, buf);
-
+		FormatValue(value[2], buf);
 		if (AnzeigeArt == PRIM_WATT) strcat(buf, " W");
 		else strcat(buf, " A");
 
 		lv_label_set_text(objects.lbl_multigauge_arcverbrauch, buf);
-		lv_arc_set_value(objects.arc_multigauge_verbrauch, value);
+		lv_arc_set_value(objects.arc_multigauge_verbrauch, value[2]);
 	}
 	else
 	{
@@ -458,31 +469,30 @@ void Scr_MultiGauge_Timer_update(lv_timer_t * timer)
 
 	if (_Periph[3])
 	{
-		value = _Periph[3]->GetValue(V_VOLT); //VMon
-		
-		if      (value<10)  nk = 2;
-		else if (value<100) nk = 1;
-		else                nk = 0;
-
-		if (value == -99) strcpy(buf, "--"); 
-		else dtostrf(value, 0, nk, buf);
-
-		strcat(buf, " V\n\r");
+		if (_Periph[3]->IsVolt())
+		{
+			value[3] = _Periph[3]->GetValue(V_VOLT); //VMon
+			FormatValue(value[3], buf);
+			strcat(buf, " V\n\r");
+		}
 	}
 	else
 	{
 		strcpy(buf, "---\n\r");
 	}
 	
-	value = GesamtBilanz;
+	float GesamtBilanz = 0;
+	if (_Periph[0]->GetType() & P_IS_OUTPUT) GesamtBilanz -= value[0]; 
+	else 									 GesamtBilanz += value[0];
+
+	if (_Periph[1]->GetType() & P_IS_OUTPUT) GesamtBilanz -= value[1];
+	else 									 GesamtBilanz += value[1];
+
+	if (_Periph[2]->GetType() & P_IS_OUTPUT) GesamtBilanz -= value[2];
+	else 									 GesamtBilanz += value[2];
+
 	char buf2[15];
-
-	if      (value<10)  nk = 2;
-	else if (value<100) nk = 1;
-	else                nk = 0;
-
-	if (value == -99) strcpy(buf2, "--"); 
-	else dtostrf(value, 0, nk, buf2);
+	FormatValue(GesamtBilanz, buf2);
 
 	if (AnzeigeArt == PRIM_WATT) strcat(buf, " W");
 	else strcat(buf, " A");
@@ -490,23 +500,30 @@ void Scr_MultiGauge_Timer_update(lv_timer_t * timer)
 	lv_label_set_text(objects.lbl_multigauge_volt, buf);
 }
 #pragma endregion Scr_MultiGauge
-
 #pragma region Scr_Pref
-static void Scr_Pref_SaveStartScreen()
+uint32_t Prefs = 0;
+void Scr_Pref_SetButtons(uint32_t _Prefs)
 {
-	char buf[50];
-	lv_obj_t* label = lv_obj_get_child(objects.btn_pref_startscreen, 0);
-	strcpy(buf, lv_label_get_text(label));
+	if (bitRead(_Prefs, PREF_SHOW_NAVI)) 
+		 lv_obj_add_state(objects.switch_pref_navi, LV_STATE_CHECKED);
+	else 
+		lv_obj_clear_state(objects.switch_pref_navi, LV_STATE_CHECKED);
 
-	preferences.begin("JeepifyInit", false);
-		if (preferences.getString("StartScreen", "") != buf)
-		{
-			preferences.putString("StartScreen", buf);
-			DEBUG3("StartScreen set to %s\n\r", buf);
-		}
-	preferences.end();
+	if (bitRead(_Prefs, PREF_SHOW_ARC)) 
+		lv_obj_add_state(objects.switch_pref_timearc, LV_STATE_CHECKED);
+	else
+		lv_obj_clear_state(objects.switch_pref_timearc, LV_STATE_CHECKED);
+
+	if (bitRead(_Prefs, PREF_SHOW_BG)) 
+		lv_obj_add_state(objects.switch_pref_backgound, LV_STATE_CHECKED);
+	else
+		lv_obj_clear_state(objects.switch_pref_backgound, LV_STATE_CHECKED);
+
+	if (bitRead(_Prefs, PREF_SHOW_ANIM)) 
+		lv_obj_add_state(objects.switch_pref_animation, LV_STATE_CHECKED);
+	else
+		lv_obj_clear_state(objects.switch_pref_animation, LV_STATE_CHECKED);
 }
-
 void Scr_Pref_loaded(lv_event_t * e)
 {
 	StartScreenOptions = "Menu\nJSON";
@@ -526,24 +543,56 @@ void Scr_Pref_loaded(lv_event_t * e)
 
     preferences.begin("JeepifyInit", true);
         String startScreen = preferences.getString("StartScreen", "Menu");
+		Prefs = preferences.getUInt("Preferences", 0);
     preferences.end();
+
+	Scr_Pref_SetButtons(Prefs);
 
 	lv_obj_t* label = lv_obj_get_child(objects.btn_pref_startscreen, 0);
 	lv_label_set_text(label, startScreen.c_str());
 }
 void Scr_Pref_unloaded(lv_event_t * e)
 {
+	Prefs = Module.GetPreferences();
+
+	Scr_Pref_SetButtons(Prefs);
+	ShowBackground(Module.GetPreferences() & PREF_SHOW_BG);
 }
 void Scr_Pref_event(lv_event_t *e)
 {
-	int Preferences = 0;
-	if (lv_obj_has_state(objects.switch_pref_navi,      LV_STATE_CHECKED)) bitSet(Preferences, 0);
-	if (lv_obj_has_state(objects.switch_pref_timearc,   LV_STATE_CHECKED)) bitSet(Preferences, 1);
-	if (lv_obj_has_state(objects.switch_pref_backgound, LV_STATE_CHECKED)) bitSet(Preferences, 2);
-	if (lv_obj_has_state(objects.switch_pref_animation, LV_STATE_CHECKED)) bitSet(Preferences, 3);
+	lv_event_code_t event_code = lv_event_get_code(e);
+	lv_obj_t * target = lv_event_get_target(e); 
+	
+	if (target == objects.switch_pref_navi)
+	{
+		if  (lv_obj_has_state(target, LV_STATE_CHECKED)) lv_obj_clear_state(target,   LV_STATE_CHECKED);
+		else lv_obj_add_state(target, LV_STATE_CHECKED);
+	} 
+	else if (target == objects.switch_pref_timearc)
+	{
+		if  (lv_obj_has_state(target, LV_STATE_CHECKED)) 
+		{
+			lv_obj_clear_state(target,   LV_STATE_CHECKED);
+			lv_obj_add_flag(Arc_Navi_TimeArc, LV_OBJ_FLAG_HIDDEN);
+		}
+		else 
+		{
+			lv_obj_add_state(target, LV_STATE_CHECKED);
+			lv_obj_clear_flag(Arc_Navi_TimeArc, LV_OBJ_FLAG_HIDDEN);
+		} 
+	}
+	else if (target == objects.switch_pref_backgound)
+	{
+		if  (lv_obj_has_state(target, LV_STATE_CHECKED)) lv_obj_clear_state(target,   LV_STATE_CHECKED);
+		else lv_obj_add_state(target, LV_STATE_CHECKED);
 
-	Module.SetPreferences(Preferences);
-	Module.SetChanged(true);
+		ShowBackground(lv_obj_has_state(target,  LV_STATE_CHECKED));
+	} 
+	else if (target == objects.switch_pref_animation)
+	{
+		if  (lv_obj_has_state(target, LV_STATE_CHECKED)) lv_obj_clear_state(target,   LV_STATE_CHECKED);
+		else lv_obj_add_state(target, LV_STATE_CHECKED);
+	} 
 }
 void Btn_Pref_StartScreen_Prev_clicked(lv_event_t *e)
 {
@@ -593,8 +642,51 @@ void Btn_Pref_StartScreen_Next_clicked(lv_event_t *e)
 }	
 void Btn_Pref_Save_clicked(lv_event_t *e)
 {
-	Scr_Pref_SaveStartScreen();
-}
+	char buf[50];
+	lv_obj_t* label = lv_obj_get_child(objects.btn_pref_startscreen, 0);
+	strcpy(buf, lv_label_get_text(label));
+
+	Prefs = 0;
+	MY_ANIM = LV_SCR_LOAD_ANIM_NONE;
+	
+	#define SWITCH_CHECKED(obj) lv_obj_has_state(objects.switch_pref_##obj, LV_STATE_CHECKED)
+	if (SWITCH_CHECKED(animation)) 
+	{
+		bitSet(Prefs, PREF_SHOW_ANIM);
+		MY_ANIM = LV_SCR_LOAD_ANIM_FADE_ON;
+	}	
+	if (SWITCH_CHECKED(backgound)) 
+	{
+		bitSet(Prefs, PREF_SHOW_BG);
+	}
+	if (SWITCH_CHECKED(navi)) 
+	{
+		bitSet(Prefs, PREF_SHOW_NAVI);
+	}
+	if (SWITCH_CHECKED(timearc)) 
+	{
+		bitSet(Prefs, PREF_SHOW_ARC);
+	}
+	#undef SWITCH_CHECKED
+
+	Module.SetPreferences(Prefs);
+	preferences.begin("JeepifyInit", false);
+	if (preferences.getString("StartScreen", "") != buf)
+	{
+		preferences.putString("StartScreen", buf);
+		DEBUG3("StartScreen set to %s\n\r", buf);
+	}
+	
+	if (preferences.getUInt("Preferences", 0) != Module.GetPreferences())
+	{
+		preferences.putUInt("Preferences", Module.GetPreferences());
+		DEBUG3("Preferences set to %d\n\r", Module.GetPreferences());
+	}
+	preferences.end();
+
+	ShowMessageBox("Saving...", "Done!", 1500, 200);
+	lv_scr_load_anim(objects.scr_start, MY_ANIM, MY_ANIM_TIME, 1000, false);
+	}
 #pragma endregion Scr_Prev
 #pragma region Scr_PeriphChoice
 lv_timer_t *Timer_Scr_PeriphChoice = NULL;
@@ -828,7 +920,7 @@ void Scr_Meter_loaded(lv_event_t * e)
 		if (ActivePeriphSensor->GetPrimary() == PRIM_VOLT)      lv_img_set_src(objects.img_meter_top, &meter_scale_v);
 		else if (ActivePeriphSensor->GetPrimary() == PRIM_AMP)  lv_img_set_src(objects.img_meter_top, &meter_scale_a);
 		else if (ActivePeriphSensor->GetPrimary() == PRIM_WATT) lv_img_set_src(objects.img_meter_top, &meter_scale_w);
-		
+
 		lv_img_set_zoom(objects.img_meter_top, newSize);
 		lv_obj_set_width(objects.img_meter_top, LV_SIZE_CONTENT);   /// 1
 		lv_obj_set_height(objects.img_meter_top, LV_SIZE_CONTENT);    /// 1
@@ -836,6 +928,8 @@ void Scr_Meter_loaded(lv_event_t * e)
 		lv_obj_clear_flag(objects.img_meter_top, LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_SCROLL_ELASTIC | LV_OBJ_FLAG_SCROLL_MOMENTUM | LV_OBJ_FLAG_SCROLL_CHAIN);     /// Flags
 		lv_obj_move_background(objects.img_meter_top);
 			
+		lv_obj_invalidate(objects.img_meter_top);    // Erzwingt das Neuzeichnen
+		
 		lv_img_set_zoom(objects.img_meter_zeiger, newSize);
 		lv_obj_set_width(objects.img_meter_zeiger, LV_SIZE_CONTENT);   /// 1
 		lv_obj_set_height(objects.img_meter_zeiger, LV_SIZE_CONTENT);    /// 1

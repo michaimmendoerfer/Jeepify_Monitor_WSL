@@ -1,6 +1,8 @@
 #ifndef MAIN_H
 #define MAIN_H
 
+//Version 3.01
+
 #include <Arduino.h>
 #include "Jeepify.h"
 #include <esp_now.h>
@@ -84,6 +86,7 @@ void   PrepareJSON();
 void   PrintMAC(const uint8_t * mac_addr);
 void   MacCharToByte(uint8_t *mac, const char *MAC);
 char  *MacByteToChar(char *MAC, const uint8_t *mac);
+char  *FormatValue(float value, char *buf);
 void   GarbageMessages(lv_timer_t * timer);
 void   RequestMessageBox(const char * Titel, const char *Txt, int delay, int opa);
 

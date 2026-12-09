@@ -23,11 +23,11 @@ typedef struct _objects_t {
     lv_obj_t *scr_switch;
     lv_obj_t *arc_switch;
     lv_obj_t *lbl_start_version;
-    lv_obj_t *img_start_rubicon;
     lv_obj_t *btn_start_switch;
     lv_obj_t *btn_start_multi;
     lv_obj_t *btn_start_settings;
     lv_obj_t *btn_start_single;
+    lv_obj_t *img_start_rubicon;
     lv_obj_t *lbl_multi_scrname;
     lv_obj_t *cnt_multi;
     lv_obj_t *btn_multi_1;

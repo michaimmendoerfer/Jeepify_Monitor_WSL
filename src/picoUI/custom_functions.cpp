@@ -15,6 +15,7 @@ MultiMonitorClass *ActiveScreen;
 String StartScreenOptions;
 int StartScreenAktuellerStart = 0;
 int StartScreenAktuellesEnde = 0;
+lv_obj_t *LastScreen = NULL;
 
 CompThing   *CompThingArray[4] = {NULL, NULL, NULL, NULL};
 #pragma region Init
@@ -127,7 +128,13 @@ void FinalUpdate()
 	
 	//Settings
 	lv_obj_set_style_text_font(objects.lbl_set_scrname, 			MY_FONT3, LV_PART_MAIN | LV_STATE_DEFAULT);
-	lv_obj_set_style_text_font(objects.cnt_set, 			        MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);       
+	lv_obj_set_style_text_font(objects.cnt_set, 			        MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);   
+	
+	//UnitChoice
+	lv_obj_set_style_text_font(objects.lbl_unitchoice_peername, 			MY_FONT3, LV_PART_MAIN | LV_STATE_DEFAULT);
+	lv_obj_set_style_text_font(objects.lbl_unitchoice_periphname,	        MY_FONT2, LV_PART_MAIN | LV_STATE_DEFAULT);   
+	
+	
 }
 void picoUI_Init()
 {
@@ -240,6 +247,11 @@ void Scr_Navi_event(lv_event_t *e)
 			DEBUG3("Navi - Gesture - up\n\r");
 			GestureUpRecognized = true;
 		}
+		else if (lv_indev_get_gesture_dir(lv_indev_get_act()) == LV_DIR_BOTTOM) 
+		{
+			lv_indev_wait_release(lv_indev_get_act());
+			DEBUG3("Navi - Gesture - down\n\r");
+		}
 		else
 		{
 			DEBUG3("Navi - Gesture - not recognized ! Gesture was %d...\n\r", lv_indev_get_gesture_dir(lv_indev_get_act()));
@@ -255,9 +267,11 @@ void Scr_Navi_event(lv_event_t *e)
         if (target != NULL)
 		{
             DEBUG3("Navi - longpressed-event weitergegeben\n\r");
-			lv_event_send(target, LV_EVENT_CLICKED, NULL); 
+			DEBUG3("an %u\n\r", target);
+			lv_event_send(target, LV_EVENT_LONG_PRESSED, NULL); 
         }
-    }else if(event_code == LV_EVENT_CLICKED) 
+    }
+	else if(event_code == LV_EVENT_CLICKED) 
 	{
         lv_point_t p;
 		lv_indev_get_point(lv_indev_get_act(), &p);
@@ -339,6 +353,103 @@ void Scr_Navi_Timer_update(lv_timer_t * timer)
 	lv_arc_set_value(Arc_Navi_TimeArc, TimeDiff / 100);
 }
 #pragma endregion Scr_Navi
+#pragma region UnitChoice
+lv_obj_t *ReturnScreen = NULL;
+
+void Scr_UnitChoice_loaded(lv_event_t * e)
+{
+	ReturnScreen = LastScreen;
+	LastScreen = lv_scr_act();
+
+	if (!ActivePeriph) { DEBUG3("no ACtivePeriph !\n\r"); return;}
+		
+	char buf[50];
+	strcpy (buf, PeerOf(ActivePeriph)->GetName());
+	strcat (buf, " - ");
+	strcat (buf, ActivePeriph->GetName());
+
+	lv_label_set_text(objects.lbl_unitchoice_peername, buf);
+	
+	if (ActivePeriph->GetPrimary() == PRIM_WATT)
+	{
+		lv_label_set_text(objects.lbl_unitchoice_primary, "Primary function is: Sensor (Watt)");
+	}
+	else if (ActivePeriph->GetPrimary() == PRIM_AMP)
+	{
+		lv_label_set_text(objects.lbl_unitchoice_primary, "Primary function is: Sensor (Amp)");
+	}
+	else if (ActivePeriph->GetPrimary() == PRIM_VOLT)
+	{
+		lv_label_set_text(objects.lbl_unitchoice_primary, "Primary function is: Sensor (Volt)");
+	}
+	else if (ActivePeriph->GetPrimary() == PRIM_SWITCH)
+	{
+		lv_label_set_text(objects.lbl_unitchoice_primary, "Primary function is: Switch");
+	}
+
+	if (!ActivePeriph->IsWatt()) 
+	{
+		lv_obj_add_flag(objects.img_unitchoice_watt, LV_OBJ_FLAG_HIDDEN);
+		lv_obj_add_flag(objects.lbl_unitchoice_watt,  LV_OBJ_FLAG_HIDDEN);
+	}
+	else
+	{
+		lv_obj_clear_flag(objects.img_unitchoice_watt, LV_OBJ_FLAG_HIDDEN);
+		lv_obj_clear_flag(objects.lbl_unitchoice_watt,  LV_OBJ_FLAG_HIDDEN);
+	}
+	if (!ActivePeriph->IsAmp()) 
+	{
+		lv_obj_add_flag(objects.img_unitchoice_amp, LV_OBJ_FLAG_HIDDEN);
+		lv_obj_add_flag(objects.lbl_unitchoice_amp, LV_OBJ_FLAG_HIDDEN);
+	}
+	else
+	{
+		lv_obj_clear_flag(objects.img_unitchoice_amp, LV_OBJ_FLAG_HIDDEN);
+		lv_obj_clear_flag(objects.lbl_unitchoice_amp, LV_OBJ_FLAG_HIDDEN);
+	}
+	if (!ActivePeriph->IsVolt()) 
+	{
+		lv_obj_add_flag(objects.img_unitchoice_volt, LV_OBJ_FLAG_HIDDEN);
+		lv_obj_add_flag(objects.lbl_unitchoice_volt, LV_OBJ_FLAG_HIDDEN);
+	}
+	else
+	{
+		lv_obj_clear_flag(objects.img_unitchoice_volt, LV_OBJ_FLAG_HIDDEN);
+		lv_obj_clear_flag(objects.lbl_unitchoice_volt, LV_OBJ_FLAG_HIDDEN);	
+	}
+	if (!ActivePeriph->IsSwitch()) 
+	{
+		lv_obj_add_flag(objects.img_unitchoice_switch, LV_OBJ_FLAG_HIDDEN);
+	}
+	else
+	{
+		lv_obj_clear_flag(objects.img_unitchoice_switch, LV_OBJ_FLAG_HIDDEN);
+	}
+}
+void Scr_UnitChoice_unloaded(lv_event_t * e)
+{}
+void Scr_UnitChoice_event(lv_event_t * e)
+{
+	lv_event_code_t event_code = lv_event_get_code(e);
+	lv_obj_t * target = lv_event_get_target(e); 
+	if (event_code == LV_EVENT_CLICKED)
+	{
+		if (target == objects.img_unitchoice_amp)    ActivePeriph->SetPrimary(PRIM_AMP);
+		if (target == objects.img_unitchoice_volt)   ActivePeriph->SetPrimary(PRIM_VOLT);
+		if (target == objects.img_unitchoice_watt)   ActivePeriph->SetPrimary(PRIM_WATT);
+		if (target == objects.img_unitchoice_switch) ActivePeriph->SetPrimary(PRIM_SWITCH);
+
+		if (LastScreen) 
+		{
+			lv_scr_load_anim(ReturnScreen, MY_ANIM, MY_ANIM_TIME, 0, false);
+		}
+		else
+		{
+			lv_scr_load_anim(objects.scr_start, MY_ANIM, MY_ANIM_TIME, 0, false);
+		}
+	}
+}
+#pragma endregion UnitChoice
 #pragma region Scr_MultiGauge
 lv_timer_t *Timer_Scr_MultiGauge = NULL;
 void Scr_MultiGauge_loaded(lv_event_t * e)
@@ -702,6 +813,7 @@ lv_timer_t *Timer_Scr_PeriphChoice = NULL;
 void Scr_PeriphChoice_loaded(lv_event_t * e)
 {
     static uint32_t user_data = 10;
+	LastScreen = lv_scr_act();
 	
 	if (!ActivePeriph) ActivePeriph = FindNextPeriph(NULL, NULL, SENS_TYPE_ALL, CIRCULAR);
 	if (!ActivePeriph) return;
@@ -918,12 +1030,12 @@ void Btn_Start_Up_clicked(lv_event_t *e)
 #pragma endregion Scr_Start
 #pragma region Scr_Meter
 lv_timer_t *Timer_Scr_Meter = NULL;
-uint32_t TSLastClickMeter = -1;
-
 void Scr_Meter_loaded(lv_event_t * e)
 {
+	LastScreen = lv_scr_act();
 	if (ActivePeriphSensor)
 	{
+		DEBUG3("ActivePeriphSensor = %u\n\r", ActivePeriphSensor);
 		uint16_t newSize = 256*SCREEN_RES_HOR/360; //+5
     
 		if (ActivePeriphSensor->GetPrimary() == PRIM_VOLT)      lv_img_set_src(objects.img_meter_top, &meter_scale_v);
@@ -983,7 +1095,6 @@ void Scr_Meter_Timer_update(lv_timer_t * timer)
 	if (ActivePeriphSensor->GetName()) lv_label_set_text_fmt(objects.lbl_meter_periphname, "%.6s", ActivePeriphSensor->GetName());
     
 	char buf[10];
-	int nk = 0;
 	float value = 0;
     int Range = 485;	
     int Angle = 0;
@@ -1011,12 +1122,7 @@ void Scr_Meter_Timer_update(lv_timer_t * timer)
     
 	if (abs(value) < SCHWELLE) value = 0;
 
-	if      (value<10)  nk = 2;
-	else if (value<100) nk = 1;
-	else                nk = 0;
-
-	if (value == -99) strcpy(buf, "--"); 
-	else dtostrf(value, 0, nk, buf);
+	FormatValue(value, buf);
 	
 	if (ActivePeriphSensor->GetPrimary() == PRIM_AMP)       strcat(buf, " A");
 	else if (ActivePeriphSensor->GetPrimary() == PRIM_VOLT) strcat(buf, " V");
@@ -1050,11 +1156,9 @@ void Scr_Meter_event(lv_event_t * e)
 	lv_event_code_t event_code = lv_event_get_code(e);
 	lv_obj_t * target = lv_event_get_target(e); 
     
-	if (event_code == LV_EVENT_PRESSED)
-	{
-		DEBUG3("Meter - pressed\n\r");
-		TSLastClickMeter = millis();
-	}
+DEBUG3("Scr_Meter - target = %u\n\r", target);
+DEBUG3("img_top = %u\n\r", objects.img_meter_top);
+
 	if (event_code == LV_EVENT_GESTURE)
 	{
 		if (lv_indev_get_gesture_dir(lv_indev_get_act()) == LV_DIR_LEFT) 
@@ -1084,24 +1188,11 @@ void Scr_Meter_event(lv_event_t * e)
 	}
 	else if (event_code == LV_EVENT_LONG_PRESSED)
 	{
-		PeriphClass *Periph = ActivePeriphSensor;
-		DEBUG3("Primary of %s is switched from %d ", Periph->GetName(), Periph->GetPrimary());
-		switch (Periph->GetPrimary())
-		{
-			case PRIM_SWITCH: 	if (Periph->IsVolt() and Periph->IsAmp()) 	Periph->SetPrimary(PRIM_WATT); 
-								else if (Periph->IsVolt()) 					Periph->SetPrimary(PRIM_VOLT); 
-								else if (Periph->IsAmp()) 					Periph->SetPrimary(PRIM_AMP); 
-								break;
-			case PRIM_WATT:   	Periph->SetPrimary(PRIM_VOLT); break;
-			case PRIM_VOLT:   	if (Periph->IsAmp()) 						Periph->SetPrimary(PRIM_AMP); 
-								else if (Periph->IsSwitch()) 				Periph->SetPrimary(PRIM_SWITCH); 
-								break;
-			case PRIM_AMP:    	if (Periph->IsSwitch()) 					Periph->SetPrimary(PRIM_SWITCH); 
-								else if (Periph->IsVolt()) 					Periph->SetPrimary(PRIM_WATT); 
-								break;
-		}
-		DEBUG3("to %d\n\r", Periph->GetPrimary());
-		lv_scr_load_anim(objects.scr_meter, MY_ANIM, MY_ANIM_TIME, 0, false);
+		DEBUG3("Scr_Meter longpressed drin\n\r");
+		ActivePeriph = ActivePeriphSensor;
+		DEBUG3("ActivePeriph = %u\n\r", ActivePeriph);
+		
+		lv_scr_load_anim(objects.scr_unitchoice, MY_ANIM, MY_ANIM_TIME, 0, false);
 	}
 	else if (event_code == LV_EVENT_CLICKED)
 	{

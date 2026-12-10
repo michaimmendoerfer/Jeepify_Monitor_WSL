@@ -9,6 +9,7 @@ extern "C" {
 #endif
 
 typedef struct _objects_t {
+    lv_obj_t *scr_unitchoice;
     lv_obj_t *scr_multigauge;
     lv_obj_t *scr_periphchoice;
     lv_obj_t *scr_meter;
@@ -106,6 +107,17 @@ typedef struct _objects_t {
     lv_obj_t *img_multigauge_solar;
     lv_obj_t *img_multigauge_load;
     lv_obj_t *lbl_multigauge_scrname;
+    lv_obj_t *lbl_unitchoice_volt;
+    lv_obj_t *lbl_unitchoice_watt;
+    lv_obj_t *lbl_unitchoice_peername;
+    lv_obj_t *lbl_unitchoice_periphname;
+    lv_obj_t *img_unitchoice_amp;
+    lv_obj_t *lbl_unitchoice_amp;
+    lv_obj_t *img_unitchoice_volt;
+    lv_obj_t *img_unitchoice_watt;
+    lv_obj_t *lbl_unitchoice_description;
+    lv_obj_t *lbl_unitchoice_primary;
+    lv_obj_t *img_unitchoice_switch;
     lv_obj_t *btn_start_switch_label;
     lv_obj_t *btn_start_multi_label;
     lv_obj_t *btn_start_settings_label;
@@ -146,20 +158,24 @@ typedef struct _objects_t {
 extern objects_t objects;
 
 enum ScreensEnum {
-    SCREEN_ID_SCR_MULTIGAUGE = 1,
-    SCREEN_ID_SCR_PERIPHCHOICE = 2,
-    SCREEN_ID_SCR_METER = 3,
-    SCREEN_ID_SCR_PREFERENCES = 4,
-    SCREEN_ID_SCR_JSON = 5,
-    SCREEN_ID_SCR_VOLT = 6,
-    SCREEN_ID_SCR_EICHEN = 7,
-    SCREEN_ID_SCR_PEER = 8,
-    SCREEN_ID_SCR_SETTINGS = 9,
-    SCREEN_ID_SCR_MULTI = 10,
-    SCREEN_ID_SCR_START = 11,
-    SCREEN_ID_SCR_SWITCH = 12,
+    SCREEN_ID_SCR_UNITCHOICE = 1,
+    SCREEN_ID_SCR_MULTIGAUGE = 2,
+    SCREEN_ID_SCR_PERIPHCHOICE = 3,
+    SCREEN_ID_SCR_METER = 4,
+    SCREEN_ID_SCR_PREFERENCES = 5,
+    SCREEN_ID_SCR_JSON = 6,
+    SCREEN_ID_SCR_VOLT = 7,
+    SCREEN_ID_SCR_EICHEN = 8,
+    SCREEN_ID_SCR_PEER = 9,
+    SCREEN_ID_SCR_SETTINGS = 10,
+    SCREEN_ID_SCR_MULTI = 11,
+    SCREEN_ID_SCR_START = 12,
+    SCREEN_ID_SCR_SWITCH = 13,
 };
 
+void create_screen_scr_unitchoice();
+void tick_screen_scr_unitchoice();
+void delete_screen_scr_unitchoice();
 void create_screen_scr_multigauge();
 void tick_screen_scr_multigauge();
 void delete_screen_scr_multigauge();

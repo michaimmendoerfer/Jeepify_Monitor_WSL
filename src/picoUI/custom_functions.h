@@ -21,6 +21,10 @@ void Scr_Navi_event(lv_event_t *e);
 void Scr_Navi_Timer_update(lv_timer_t * timer);
 extern lv_obj_t * Lbl_Navi_Volt;
 
+void Scr_UnitChoice_loaded(lv_event_t * e);
+void Scr_UnitChoice_unloaded(lv_event_t * e);
+void Scr_UnitChoice_event(lv_event_t * e);
+
 void Scr_MultiGauge_loaded(lv_event_t * e);
 void Scr_MultiGauge_unloaded(lv_event_t * e);
 void Btn_MultiGauge_Up_clicked(lv_event_t * e);
@@ -124,6 +128,8 @@ void Scr_Pref_event(lv_event_t *e);
 
 extern char jsondataBuf[ESP_MAX_LEN+1];
 extern volatile bool GestureUpRecognized;
+
+
 #ifdef __cplusplus
 }
 #endif

@@ -639,6 +639,13 @@ void loop()
                 lv_scr_load_anim(objects.scr_start, MY_ANIM, MY_ANIM_TIME, 0, false);
             } 
         }
+        else if (active_screen == objects.scr_unitchoice) 
+        {
+            if (GestureUpRecognized)
+            {
+                lv_scr_load_anim(objects.scr_start, MY_ANIM, MY_ANIM_TIME, 0, false);
+            } 
+        }
         // ERST HIER, nachdem alle Event-Wege durchlaufen wurden, wird genullt!
         Knob.Clicked = 0; 
         GestureUpRecognized = false;

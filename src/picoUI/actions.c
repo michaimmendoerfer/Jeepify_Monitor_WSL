@@ -3,7 +3,6 @@
 #include "screens.h"
 #include "colors.h"
 #include "ui.h"
-
 #include "picoUI/custom_functions.h"
 
 // Animation timeline helpers
@@ -77,6 +76,18 @@ void btn_volt_save_clicked_cb(lv_event_t * e) {
 // Event callback for btn_multigauge_verbrauch on clicked
 void btn_multigauge_verbrauch_clicked_cb(lv_event_t * e) {
     Btn_MultiGauge_Verbrauch_clicked(e);
+}
+
+
+// Event callback for img_unitchoice_volt on clicked
+void img_unitchoice_volt_clicked_cb(lv_event_t * e) {
+    Scr_UnitChoice_event(e);
+}
+
+
+// Event callback for img_unitchoice_watt on clicked
+void img_unitchoice_watt_clicked_cb(lv_event_t * e) {
+    Scr_UnitChoice_event(e);
 }
 
 
@@ -182,6 +193,12 @@ void btn_peer_sleep_clicked_cb(lv_event_t * e) {
 }
 
 
+// Event callback for img_meter_base on long-pressed
+void img_meter_base_long_pressed_cb(lv_event_t * e) {
+    Scr_Meter_event(e);
+}
+
+
 // Event callback for btn_set_pair on clicked
 void btn_set_pair_clicked_cb(lv_event_t * e) {
     Btn_Settings_Pair_clicked(e);
@@ -209,6 +226,12 @@ void switch_pref_animation_clicked_cb(lv_event_t * e) {
 // Event callback for btn_multi_3 on clicked
 void btn_multi_3_clicked_cb(lv_event_t * e) {
     Btn_Multi3_clicked(e);
+}
+
+
+// Event callback for img_meter_top on long-pressed
+void img_meter_top_long_pressed_cb(lv_event_t * e) {
+    Scr_Meter_event(e);
 }
 
 
@@ -326,6 +349,12 @@ void switch_pref_navi_clicked_cb(lv_event_t * e) {
 }
 
 
+// Event callback for img_unitchoice_amp on clicked
+void img_unitchoice_amp_clicked_cb(lv_event_t * e) {
+    Scr_UnitChoice_event(e);
+}
+
+
 // Event callback for switch_pref_background on clicked
 void switch_pref_background_clicked_cb(lv_event_t * e) {
     Scr_Pref_event(e);
@@ -365,6 +394,12 @@ void btn_start_multi_clicked_cb(lv_event_t * e) {
 // Event callback for btn_peer_delete on long-pressed
 void btn_peer_delete_long_pressed_cb(lv_event_t * e) {
     Btn_Peer_Delete_clicked(e);
+}
+
+
+// Event callback for scr_unitchoice on screen-loaded
+void scr_unitchoice_screen_loaded_cb(lv_event_t * e) {
+    Scr_UnitChoice_loaded(e);
 }
 
 
